@@ -224,3 +224,18 @@ Final-polish changes: phone plan labels (names by default; sizes and door widths
 | Performance (Edge, Intel UHD, 1440×900) | hero text 0.7 s; canvas 1.7 s; CLS 0.079; landing scroll median 13.9 ms; film median 20.9 ms (~48 fps), ≤3 frames > 50 ms; film ×3: always 1 canvas, heap 12 MB flat, 0 lingering audio nodes | `.evidence/v51/perf.json` |
 
 Changed existing tests (entry steps only, assertions unchanged): `core.spec.ts` "the opening" tests now reach the film through the landing page's "Watch the introduction", because V5.1 deliberately stops auto-playing it; one test name changed from "about nineteen seconds" to "about twenty-four seconds". Not tested: real phones, screen readers, a listening test of the film's sound, the RTX 4060 path.
+
+# V5.2 validation (2026-12-24, production build)
+
+| Check | Result | Evidence |
+|---|---|---|
+| Unit | 211 / 211 | `.evidence/v52/unit.txt` |
+| E2E desktop, full suite | 133 passed, 2 skipped, 1 failed → fixed (the setup wizard now ends at `/workspace`; URL assertion updated) and re-run passing | `.evidence/v52/e2e-desktop.txt` |
+| E2E mobile, full suite | 129 passed, 5 skipped, 2 failed → fixed (same wizard URL; "Restart live presentation" now skipped on phones because the real-time opening is desktop-only) | `.evidence/v52/e2e-mobile.txt` |
+| Re-check on the final build (opening, landing, routing, setup, restart, offline, Gaan; both projects) | 51 passed, 5 skipped (desktop-only opening tests on phones) | `.evidence/v52/e2e-final-recheck.txt` |
+| Accessibility (axe) on `/`: EN/FIL × 1366/390 × 3D/Gaan, captured while the opening plays | 8 scans, 0 violations (one serious `aria-hidden-focus` found and fixed by making the hidden page `inert`) | `.evidence/v52/axe-landing.json` |
+| Landing at 320–1920 px + FIL | 0 overflow, 0 console/page errors | `.evidence/v52/landing/` |
+| Opening, fresh browser at `/` | starts by itself, silent (no audio context), Skip visible at 1.1 s, same route throughout, one canvas, landing revealed at 13.7 s; frame median 13.8 ms, p95 20.8 ms, 1 frame > 50 ms (Edge, Intel UHD) | `.evidence/v52/perf.json`, `opening-1366/`, `opening-1366-sheet.png` |
+| Metadata | favicon SVG/PNG, Apple touch icon, PWA icons (192, 512, maskable), manifest, Open Graph and Twitter tags all served (HTTP 200) | — |
+
+Changed tests (routes only, assertions kept): helpers map `/` to `/workspace` for the workspace Home; "the opening" tests rewritten for the automatic landing-page opening (no choice screen, silent, Skip, never replays by itself, replay from landing/Help/Settings). Research: Leones et al. (2021) figures checked against the full PDF.

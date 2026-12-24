@@ -148,3 +148,7 @@ Home visual regression fixed (flat views vs narrative column, Plan theme leak, c
 
 Landing page at `/welcome` (first visits land there; returning visitors keep `/` = their household and get "Resume" on the landing page), film re-directed into six shots (~24 s), entry flow landing → optional film → household selection → app. Spec: `docs/V5.1_SPEC.md`. Verification: `VALIDATION.md` (V5.1). Backup: see the V5.1 backup line below. Development frozen again after verification.
 Backup of the V5.1 source: `Desktop/HabiTara-backups/v51-final-20261224-195423`.
+
+# V5.2 — Seamless entry, brand identity, research (2026-12-24)
+
+`/` is the landing page with an automatic, silent ~12 s opening in the same canvas (Skip / Esc; never replays by itself; replay from the landing page, Help, Demo mode). Workspace Home moved to `/workspace`; `/welcome` is an alias; returning visitors get *Resume*. The old prelude/film overlay (`Intro.tsx`) was removed. New mark and brand assets (`docs/BRAND.md`, `public/brand/`), favicon, PWA icons, Open Graph. Literature review and problem-to-feature matrix in `docs/RESEARCH.md`. README redesigned with screenshots and diagrams (`docs/images/`).

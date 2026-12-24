@@ -34,7 +34,7 @@ function Recap() {
 }
 
 const REYES: Chapter[] = [
-  { id: 'coming-home', path: '/', title: 'Coming home', body: <><p>“Tomorrow, Tatay Ernesto comes home. Let’s see how his day might work.”</p><p>Meet the Reyes family. <b>Andrea</b>, 24, his daughter, organizes the care and works from home. <b>Liza</b>, his wife, can help in some ways but not all. <b>Marco</b>, his son, helps with the evenings and the travel.</p><p className="small muted">Everyone here is fictional. This practice copy is separate from the saved demonstration.</p></> },
+  { id: 'coming-home', path: '/workspace', title: 'Coming home', body: <><p>“Tomorrow, Tatay Ernesto comes home. Let’s see how his day might work.”</p><p>Meet the Reyes family. <b>Andrea</b>, 24, his daughter, organizes the care and works from home. <b>Liza</b>, his wife, can help in some ways but not all. <b>Marco</b>, his son, helps with the evenings and the travel.</p><p className="small muted">Everyone here is fictional. This practice copy is separate from the saved demonstration.</p></> },
   { id: 'getting-inside', path: '/rehearse', target: '[data-testid=run-route]', title: 'Getting inside', setup: () => { quiet(() => ({ routeId: 'entrance-bedroom' })); useUi.getState().stopPlay(); useView.getState().send({ kind: 'wide' }); },
     body: <><p>Start at the front step. Rehearse the way from the entrance to Tatay’s bed.</p><p>Press <b>Begin journey</b>. The modeled chair stops where it cannot pass.</p></>, needs: [{ label: 'Begin the journey', event: 'route-run' }] },
   { id: 'eight-cm', path: '/rehearse', target: '[data-testid=route-result]', title: 'Eight centimeters', setup: () => { quiet(() => ({ routeId: 'bedroom-bathroom' })); useUi.getState().stopPlay(); useUi.getState().setDims(true); useView.getState().send({ kind: 'wide' }); },
@@ -72,7 +72,7 @@ function RecapB() {
   );
 }
 const SANTOS: Chapter[] = [
-  { id: 'elena', path: '/', title: 'Elena is coming home', body: <><p>Elena, 54, returns after treatment for a leg fracture to a rented unit of about 21 m². Her family has ₱0 to spend and may not change walls or doors.</p><p>This practice copy is separate from your saved Santos household.</p></> },
+  { id: 'elena', path: '/workspace', title: 'Elena is coming home', body: <><p>Elena, 54, returns after treatment for a leg fracture to a rented unit of about 21 m². Her family has ₱0 to spend and may not change walls or doors.</p><p>This practice copy is separate from your saved Santos household.</p></> },
   { id: 'blocked', path: '/rehearse', target: '[data-testid=route-result]', title: 'What blocks the way', setup: () => { quiet(() => ({ routeId: routeToFix() })); useUi.getState().stopPlay(); },
     body: <><p>Choose <b>Begin journey</b> for “Bed to dining table”. The result comes from the geometry of this home and Elena’s recorded chair.</p></>, needs: [{ label: 'Begin the journey', event: 'route-run' }] },
   { id: 'what-we-have', path: '/plan', title: 'Work with what you have', body: <><p>The budget is ₱0 and structural changes are not permitted. Press <b>Explore what we already have</b>. This searches furniture positions with the real route calculation; nothing moves yet.</p></>,
@@ -97,7 +97,7 @@ function RecapC() {
   );
 }
 const DELACRUZ: Chapter[] = [
-  { id: 'ramon', path: '/', title: 'Ramon is coming home', body: <><p>Ramon, 67, returns after surgery to a household of several generations. Four relatives share his care, and their days overlap.</p></> },
+  { id: 'ramon', path: '/workspace', title: 'Ramon is coming home', body: <><p>Ramon, 67, returns after surgery to a household of several generations. Four relatives share his care, and their days overlap.</p></> },
   { id: 'gap', path: '/day', target: '[data-tour=timeline]', title: 'Find the gap', setup: () => { const t = needsHelp(); if (t) quiet(() => ({ minute: t.start })); },
     body: <><p>Move along the timeline to the activity that has no confirmed helper. It is marked as not arranged.</p></>, needs: [{ label: 'Move the timeline', event: 'timeline-moved' }] },
   { id: 'ask', path: '/day', target: '[data-tour=task]', title: 'Who can help?', body: <><p>Someone is already <b>asked</b> but has not answered. A request is not a confirmation. Use the simulated reply to hear the answer.</p></>,

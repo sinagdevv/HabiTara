@@ -1,6 +1,13 @@
 # Running the live demonstration
 
-## V5.1 opening for an audience
+## V5.2 opening (current)
+
+1. Fresh browser or private window → http://127.0.0.1:3200/ (or the live site). The opening plays by itself, silently, on the landing page: entrance → living room → Ernesto → the wheelchair at the bathroom door → pull-out, wordmark, then the landing text (about 12 s). **Skip** (or Esc) reveals the page at once.
+2. Scroll the chapters, then **Enter HabiTara** → household selection → workspace (`/workspace`).
+3. Returning visitors: no opening; **Resume: ‹household›** goes straight to their saved workspace.
+4. Replay: *Watch the opening again* on the landing page, Help → *Replay the opening*, or Settings → Demo mode.
+
+## V5.1 opening for an audience (superseded)
 
 1. Fresh browser (or a private window) → http://127.0.0.1:3200 → lands on **/welcome**.
 2. Scroll the six chapters (about 40 seconds): whole house → *Will the wheelchair fit?* (60 / 68 / 8 cm, marked fictional) → *Make room* (press *Try moving the dining table*, then *Put it back*) → *Care, one day at a time* → the three homes → *Let's prepare for home*.

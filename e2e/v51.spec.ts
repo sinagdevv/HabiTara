@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 
 // V5.1: landing page, entry flow, film hand-off, returning sessions, fallbacks.
-const fresh = (page: Page, prefs?: Record<string, unknown>) => page.addInitScript((p) => {
+const fresh = (page: Page, prefs: Record<string, unknown> = { introSeen: true }) => page.addInitScript((p) => {
   if (sessionStorage.getItem('v51')) return; sessionStorage.setItem('v51', '1'); localStorage.clear();
   if (p) localStorage.setItem('habitara:v1:prefs', JSON.stringify(p));
 }, prefs);
@@ -11,14 +11,15 @@ const returning = (page: Page, active = 'santos') => page.addInitScript((a) => {
   localStorage.setItem('habitara:v1:index', JSON.stringify({ ids: ['reyes', 'santos', 'delacruz'], active: a, entered: true }));
 }, active);
 
-test('a first visit lands on the landing page, without the app shell and without auto-playing the film', async ({ page }) => {
-  await fresh(page);
+test('the root is the landing page, without the app shell; /welcome is an alias', async ({ page }) => {
+  await fresh(page, { introSeen: true });
   await page.goto('/', { waitUntil: 'networkidle' });
-  await expect(page).toHaveURL(/\/welcome$/);
+  await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
   await expect(page.getByTestId('ld-hero')).toHaveText('Before they come home.');
   await expect(page.locator('nav.rail')).toHaveCount(0);
   await expect(page.locator('.tools')).toHaveCount(0);
-  await expect(page.getByTestId('intro')).toHaveCount(0);
+  await page.goto('/welcome', { waitUntil: 'networkidle' });
+  await expect(page.getByTestId('ld-hero')).toHaveText('Before they come home.');
   for (const n of ['The Experience', 'How It Works']) await expect(page.getByRole('link', { name: n })).toBeVisible({ visible: true }).catch(async () => { expect(page.viewportSize()!.width).toBeLessThan(900); });
   await expect(page.getByTestId('ld-enter-nav')).toBeVisible();
   await expect(page.getByTestId('ld-resume')).toHaveCount(0);                                     // nothing to resume yet
@@ -44,28 +45,24 @@ test('Enter goes to household selection; Explore and Create reach the entry flow
   await expect(page).toHaveURL(/\/start\/new/);
 });
 
-test('Watch the introduction plays the film once and hands over to household selection; Escape skips', async ({ page }) => {
-  await fresh(page);
-  await page.goto('/welcome', { waitUntil: 'networkidle' });
+test('the opening replays on the same page; Escape skips; it never starts again by itself', async ({ page }, info) => {
+  test.skip(info.project.name === 'mobile', 'desktop opening');
+  await fresh(page, { introSeen: true });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await expect(page.getByTestId('ld-skip')).toHaveCount(0);
   await page.getByTestId('ld-watch').click();
-  await expect(page.getByTestId('prelude')).toBeVisible();
-  await page.getByTestId('begin-silent').click();
-  await expect(page.getByTestId('intro')).toHaveAttribute('data-phase', 'film');
-  await page.waitForTimeout(1500);
-  await expect(page.getByTestId('intro')).toHaveAttribute('data-phase', 'film');                  // not remounted back to the prelude
+  await expect(page.getByTestId('ld-skip')).toBeVisible();
+  await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
   await page.keyboard.press('Escape');
-  await expect(page.getByTestId('intro')).toHaveCount(0);
-  await expect(page).toHaveURL(/\/start$/);
+  await expect(page.getByTestId('ld-skip')).toHaveCount(0);
   await page.reload({ waitUntil: 'networkidle' });
-  await expect(page.getByTestId('intro')).toHaveCount(0);                                        // never replays on its own
+  await expect(page.getByTestId('ld-skip')).toHaveCount(0);
 });
 
-test('a returning visitor opens straight into their household; the landing page offers Resume', async ({ page }) => {
+test('a returning visitor sees no opening and can Resume their household directly', async ({ page }) => {
   await returning(page, 'santos');
   await page.goto('/', { waitUntil: 'networkidle' });
-  await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
-  await expect(page.getByTestId('household-switch')).toHaveValue('santos');
-  await page.goto('/welcome', { waitUntil: 'networkidle' });
+  await expect(page.getByTestId('ld-skip')).toHaveCount(0);
   await expect(page.getByTestId('ld-resume')).toContainText('Santos');
   await page.getByTestId('ld-resume').click();
   await expect(page.getByTestId('household-switch')).toHaveValue('santos');
@@ -77,7 +74,7 @@ test('the landing scene shows the fictional Reyes house and never replaces the v
   await page.waitForTimeout(1500);
   const idx = await page.evaluate(() => JSON.parse(localStorage.getItem('habitara:v1:index')!));
   expect(idx.active).toBe('delacruz');
-  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.goto('/workspace', { waitUntil: 'networkidle' });
   await expect(page.getByRole('heading', { name: /Ramon is coming home/ })).toBeVisible();      // the app still shows their household
 });
 

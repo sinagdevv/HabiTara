@@ -245,71 +245,55 @@ test.describe('professionals, roles and data', () => {
   });
 });
 
-// V5.1: a first visit lands on /welcome; the film plays only when asked ("Watch the introduction").
-async function toFilm(page: import('@playwright/test').Page) {
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await page.getByTestId('ld-watch').click();
-}
-
+// V5.2: the opening plays by itself, silently, inside the landing page at '/' on a first visit (desktop with WebGL).
 test.describe('the opening', () => {
-  test('starts with a quiet choice, can be skipped at once with Escape, and does not return', async ({ page }) => {
-    await toFilm(page);
-    await expect(page.getByTestId('prelude')).toContainText('Every homecoming deserves a little preparation.');
-    await expect(page.getByTestId('begin-sound')).toBeVisible();
-    await expect(page.getByTestId('begin-silent')).toBeVisible();
+  test('a first visit plays the opening on the landing page itself: no choice screen, silent, Skip at once, never again', async ({ page }, info) => {
+    test.skip(info.project.name === 'mobile', 'phones get the still landing page instead of the real-time opening');
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByTestId('ld-skip')).toBeVisible();
+    await expect(page.getByTestId('prelude')).toHaveCount(0);
+    await expect(page).toHaveURL(/\/$/);
+    expect(await page.evaluate(() => (window as unknown as { __habitaraAudio: { state: string } }).__habitaraAudio.state)).toBe('none');
     await page.keyboard.press('Escape');
-    await expect(page.getByTestId('intro')).toHaveCount(0);
-    await expect(page.getByRole('heading', { name: /prepare for home/ })).toBeVisible();
-    await page.getByTestId('demo-reyes').click(); await page.getByTestId('open-demo').click();
-    await expect(page.getByRole('heading', { name: /Ernesto is coming home tomorrow/ })).toBeVisible();
-    await page.getByRole('link', { name: 'Edit', exact: true }).first().click();
-    await page.getByRole('link', { name: 'Home', exact: true }).first().click();
-    await expect(page.getByTestId('intro')).toHaveCount(0);
+    await expect(page.getByTestId('ld-skip')).toHaveCount(0);
+    await expect(page.getByTestId('ld-hero')).toBeVisible();
     await page.reload({ waitUntil: 'networkidle' });
-    await expect(page.getByTestId('intro')).toHaveCount(0);
+    await expect(page.getByTestId('ld-skip')).toHaveCount(0);
+    await expect(page.getByTestId('ld-hero')).toBeVisible();
   });
 
-  test('plays about twenty-four seconds over the live scene and hands over without a resize', async ({ page }) => {
-    await toFilm(page);
-    await page.getByTestId('begin-silent').click();
-    await expect(page.getByTestId('intro')).toHaveAttribute('data-phase', 'film');
-    await expect(page.locator('.film-cap').first()).toBeVisible();
-    await expect(page.locator('canvas')).toHaveCount(1);                                           // one WebGL scene (waits for the lazy stage), no duplicate during the hand-off
-    await expect(page.getByTestId('intro')).toHaveCount(0, { timeout: 35_000 });
-    await expect(page.getByRole('heading', { name: /prepare for home/ })).toBeVisible();
-    await page.getByTestId('demo-reyes').click(); await page.getByTestId('open-demo').click();
-    await expect(page.getByRole('heading', { name: /Ernesto is coming home tomorrow/ })).toBeVisible();
+  test('runs about twelve seconds in one canvas and reveals the landing page by itself', async ({ page }, info) => {
+    test.skip(info.project.name === 'mobile', 'desktop opening');
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByTestId('ld-skip')).toBeVisible();
+    await expect(page.locator('canvas')).toHaveCount(1);
+    await expect(page.getByTestId('ld-skip')).toHaveCount(0, { timeout: 25_000 });
+    await expect(page.getByTestId('ld-hero')).toBeVisible();
     expect(await page.locator('canvas').count()).toBe(1);
+    await page.getByTestId('ld-enter').click();
+    await expect(page).toHaveURL(/\/start$/);
   });
 
-  test('has a reduced-motion alternative that advances without animation', async ({ browser }) => {
+  test('reduced motion gets the landing page straight away', async ({ browser }) => {
     const ctx = await browser.newContext({ reducedMotion: 'reduce' });
     const page = await ctx.newPage();
-    await toFilm(page);
-    await page.getByTestId('begin-silent').click();
-    await expect(page.getByRole('button', { name: 'Next' })).toBeVisible();
-    await page.getByRole('button', { name: 'Next' }).click();
-    await page.getByRole('button', { name: 'Next' }).click();
-    await page.getByTestId('skip-film').click();
-    await expect(page.getByTestId('intro')).toHaveCount(0);
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await expect(page.getByTestId('ld-skip')).toHaveCount(0);
+    await expect(page.getByTestId('ld-hero')).toBeVisible();
     await ctx.close();
   });
 
-  test('is silent by default: no audio context exists until sound is chosen', async ({ page }) => {
-    await toFilm(page);
-    await expect(page.getByTestId('prelude')).toBeVisible();
-    expect(await page.evaluate(() => (window as unknown as { __habitaraAudio: { state: string } }).__habitaraAudio.state)).toBe('none');
-    await page.getByTestId('begin-sound').click();
-    await expect.poll(() => page.evaluate(() => (window as unknown as { __habitaraAudio: { state: string } }).__habitaraAudio.state)).toMatch(/running|suspended/);
-  });
-
-  test('can be replayed from Help and Settings', async ({ page }) => {
+  test('can be replayed from the landing page, Help and Settings', async ({ page }, info) => {
+    test.skip(info.project.name === 'mobile', 'desktop opening');
     await open(page, '/help');
     await page.getByTestId('replay-opening').click();
-    await expect(page.getByTestId('prelude')).toBeVisible({ timeout: 15_000 });
-    await page.getByTestId('skip-intro').click();
+    await expect(page.getByTestId('ld-skip')).toBeVisible({ timeout: 15_000 });
+    await page.getByTestId('ld-skip').click();
+    await page.getByTestId('ld-watch').click();
+    await expect(page.getByTestId('ld-skip')).toBeVisible();
+    await page.keyboard.press('Escape');
     await open(page, '/settings');
     await page.getByRole('button', { name: 'Replay the opening' }).click();
-    await expect(page.getByTestId('prelude')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByTestId('ld-skip')).toBeVisible({ timeout: 15_000 });
   });
 });

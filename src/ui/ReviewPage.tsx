@@ -8,6 +8,7 @@ import { useHouse } from '@/store/useHouse';
 import { useModel } from './useModel';
 import { when } from './ItemCard';
 import { CareLog } from './alaga/CareLog';
+import { Mark } from './brand/Mark';
 import { Disclaimer } from './kit';
 import { ConcernList } from './katuwang/Concerns';
 import { HomegoingReview } from './katuwang/Homegoing';
@@ -108,6 +109,7 @@ function PrintSummary({ label }: { label: string }) {
   return (
     <details className="rv-print">
       <summary className="noprint">{label}</summary>
+      <p className="print-brand"><Mark size={22} /> Habi<i>Tara</i></p>
       <HomegoingReview />
       <p className="small">{t('v5.rv.printIncludes')}</p>
       <CareLog print />

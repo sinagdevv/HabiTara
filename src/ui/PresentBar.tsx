@@ -9,7 +9,7 @@ import { useT } from '@/i18n';
 import { Icon } from './Icon';
 
 const STOPS = [
-  { href: '/', key: 'v5.nav.home' }, { href: '/rehearse', key: 'nav.lakbay' }, { href: '/plan', key: 'nav.ayos' },
+  { href: '/workspace', key: 'v5.nav.home' }, { href: '/rehearse', key: 'nav.lakbay' }, { href: '/plan', key: 'nav.ayos' },
   { href: '/day', key: 'nav.araw' }, { href: '/alaga', key: 'nav.alaga' }, { href: '/review', key: 'v5.nav.review' },
 ];
 

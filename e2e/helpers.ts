@@ -8,7 +8,7 @@ export async function open(page: Page, path = '/', prefs: Record<string, unknown
     if (!localStorage.getItem('habitara:v1:prefs')) localStorage.setItem('habitara:v1:prefs', JSON.stringify(p));
     if (!localStorage.getItem('habitara:v1:index')) localStorage.setItem('habitara:v1:index', JSON.stringify({ ids: ['reyes', 'santos', 'delacruz'], active: 'reyes', entered: true }));
   } catch { /* ignore */ } }, prefs);
-  await page.goto(path, { waitUntil: 'networkidle' });
+  await page.goto(path === '/' ? '/workspace' : path, { waitUntil: 'networkidle' });   // V5.2: '/' is the landing page; the workspace Home is /workspace
 }
 
 export interface StageState { view: string; room: string | null; object: string | null; route: string; status: string; minute: number }

@@ -48,7 +48,7 @@ export function HelpPage() {
     <div className="wrap">
       <header><h1 className="h1" style={{ fontSize: 'clamp(2.2rem,3vw+1rem,3.4rem)' }}>Help</h1>
         <p className="lede" style={{ maxWidth: '46ch', marginTop: '.8rem' }}>HabiTara helps a family rehearse the first day home, in a model of their house, and gives them better questions for the care team.</p>
-        <div className="row" style={{ marginTop: '1rem' }}><button className="btn" onClick={() => { useApp.getState().startTutorial(); ui.setTour(true); }}>Start “Ernesto’s first day”</button><button className="btn quiet" onClick={() => { usePrefs.getState().setReplay(true); ui.setIntro('playing'); }} data-testid="replay-opening">Replay the opening</button><Link href="/settings" className="btn quiet">Settings</Link></div></header>
+        <div className="row" style={{ marginTop: '1rem' }}><button className="btn" onClick={() => { useApp.getState().startTutorial(); ui.setTour(true); }}>Start “Ernesto’s first day”</button><button className="btn quiet" onClick={() => { window.location.assign('/?opening=1'); }} data-testid="replay-opening">Replay the opening</button><Link href="/settings" className="btn quiet">Settings</Link></div></header>
 
       <section aria-labelledby="topics"><h2 id="topics" className="h2" style={{ marginBottom: '.7rem' }}>How do I…</h2>
         <ul className="list" data-testid="help-topics">{TOPICS.map((t) => (

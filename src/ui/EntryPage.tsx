@@ -22,7 +22,7 @@ export function EntryPage() {
     const st = useApp.getState();
     st.selectHousehold(id); st.enter();
     if (guided) useUi.getState().setTour(true);
-    router.push('/');
+    router.push('/workspace');
   };
   const move = (e: KeyboardEvent, i: number) => {
     const next = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? DEMO_IDS.length - 1 : null;

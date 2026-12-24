@@ -483,3 +483,8 @@ html[data-lite='true'] * { transition-duration: .01ms !important; animation-dura
 /* the plan drawing keeps light floors in every theme, so its own labels keep the drawing's dark ink (evening contrast fix) */
 :root[data-theme='evening'] svg.plan .pg-t { fill: #1B2A2E; stroke: #F7F5F0; }
 :root[data-theme='evening'] svg.plan .pg-t.terra { fill: #9A4529; } :root[data-theme='evening'] svg.plan .pg-t.euc { fill: #29483E; }
+/* V5.2 brand mark in the workspace header and printouts */
+.mark { display: inline-flex; align-items: center; gap: .45rem; }
+.mark-icon { flex: none; }
+.print-brand { display: none; font-family: var(--serif); font-size: 1.2rem; align-items: center; gap: .4rem; }
+@media print { .print-brand { display: flex; } }

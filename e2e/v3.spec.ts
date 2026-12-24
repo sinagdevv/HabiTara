@@ -7,7 +7,7 @@ const J = async (page: Page, key: string) => JSON.parse((await L(page, key)) ?? 
 /** Start in a given household. The index is only written once per page context, so tests can switch afterwards. */
 async function openAs(page: Page, hh: string, path: string, prefs: Record<string, unknown> = { introSeen: true, quality: 'high' }) {
   await page.addInitScript(([id, p]) => { try { if (!sessionStorage.getItem('v3seed')) { sessionStorage.setItem('v3seed', '1'); localStorage.setItem('habitara:v1:index', JSON.stringify({ ids: ['reyes', 'santos', 'delacruz'], active: id, entered: true })); localStorage.setItem('habitara:v1:prefs', JSON.stringify(p)); } } catch { /* ignore */ } }, [hh, prefs] as [string, Record<string, unknown>]);
-  await page.goto(path, { waitUntil: 'networkidle' });
+  await page.goto(path === '/' ? '/workspace' : path, { waitUntil: 'networkidle' });   // V5.2: workspace Home is /workspace
 }
 const switcher = (page: Page) => page.getByTestId('household-switch');
 async function wizardTo(page: Page, name: string, finish = true) {
@@ -30,7 +30,7 @@ async function wizardTo(page: Page, name: string, finish = true) {
 test.describe('households', () => {
   test('a family creates its own household with the six-step setup, and it persists across a reload', async ({ page }) => {
     await wizardTo(page, 'Lina');
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/workspace$/);                                                   // V5.2: the workspace Home
     await expect(switcher(page)).toContainText('Lina');
     const idx = await J(page, 'index');
     const id = idx.active as string;
@@ -106,7 +106,7 @@ test.describe('households', () => {
 
   test('earlier-version (V2) data is migrated without deleting the old entries', async ({ page }) => {
     await page.addInitScript(() => { try { if (!sessionStorage.getItem('m')) { sessionStorage.setItem('m', '1'); localStorage.setItem('habitara:v1:prefs', JSON.stringify({ introSeen: true })); localStorage.setItem('habitara:v1:ds:demo', JSON.stringify({ v: 1, layout: { 'dining-set': { x: 425, y: 239.5, rot: 0 } }, chair: { width: 70, length: 105, margin: 0, maxThreshold: 2 }, notes: [{ id: 'n1', itemId: 'x', author: 'Nurse Bea', role: 'clinician', text: 'old note', at: 1 }] })); } } catch { /* ignore */ } });
-    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.goto('/workspace', { waitUntil: 'networkidle' });
     await expect.poll(async () => (await J(page, 'hh:reyes'))?.layout?.['dining-set']?.y).toBe(239.5);
     const h = await J(page, 'hh:reyes');
     expect(h.profile.equipment.width).toBe(70); expect(h.notes[0].text).toBe('old note');
@@ -116,7 +116,7 @@ test.describe('households', () => {
 
   test('a malformed saved household is set aside, not crashed on, and not destroyed', async ({ page }) => {
     await page.addInitScript(() => { try { if (!sessionStorage.getItem('b')) { sessionStorage.setItem('b', '1'); localStorage.setItem('habitara:v1:prefs', JSON.stringify({ introSeen: true })); localStorage.setItem('habitara:v1:index', JSON.stringify({ ids: ['reyes', 'h-bad'], active: 'reyes', entered: true })); localStorage.setItem('habitara:v1:hh:h-bad', '{"v":2,"meta":{"id":"h-bad"},"plan":{"rooms":[]}}'); } } catch { /* ignore */ } });
-    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.goto('/workspace', { waitUntil: 'networkidle' });
     await expect(page.getByTestId('overview-headline')).toBeVisible();
     expect(await L(page, 'corrupt:h-bad')).not.toBeNull();
     await expect(switcher(page).locator('option')).not.toContainText(['h-bad']);
@@ -440,7 +440,7 @@ test.describe('demonstrations', () => {
   test('the Dela Cruz demonstration restarts fresh every time', async ({ page }) => {
     await openAs(page, 'delacruz', '/');
     for (let k = 0; k < 2; k++) {
-      await page.goto('/', { waitUntil: 'networkidle' });
+      await page.goto('/workspace', { waitUntil: 'networkidle' });
       await page.getByRole('button', { name: /Who can help Ramon/ }).first().click();
       const coach = page.getByTestId('coach');
       await expect(coach).toHaveAttribute('data-chapter', 'ramon');

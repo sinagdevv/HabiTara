@@ -9,7 +9,7 @@ async function openV5(page: Page, path: string, prefs: Record<string, unknown> =
     localStorage.setItem('habitara:v1:prefs', JSON.stringify(p));
   } } catch { /* ignore */ } }, [prefs, SEED] as [Record<string, unknown>, string]);
   if (extra) await page.addInitScript(extra);
-  await page.goto(path, { waitUntil: 'networkidle' });
+  await page.goto(path === '/' ? '/workspace' : path, { waitUntil: 'networkidle' });
 }
 const hh = (page: Page, id = 'reyes') => page.evaluate((i) => JSON.parse(localStorage.getItem('habitara:v1:hh:' + i) ?? 'null'), id);
 const flushed = async (page: Page, id: string, pred: (h: { alaga: { reminders: { title: string }[]; records: Record<string, { state: string | null }> } }) => boolean) =>
@@ -213,7 +213,7 @@ test('3D: returning Home frames the house the same way as a fresh load', async (
   await page.locator('nav.rail a[href="/rehearse"]').click();
   await page.getByRole('button', { name: /Begin/ }).first().click().catch(() => {});
   await page.waitForTimeout(3000);
-  await page.locator('nav.rail a[href="/"]').click();
+  await page.locator('nav.rail a[href="/workspace"]').click();
   await page.waitForTimeout(2500);
   const back = await page.evaluate(() => (window as unknown as { __cam: { zoom: number; tx: number; tz: number } }).__cam);
   expect(Math.abs(back.zoom - fresh.zoom) / fresh.zoom).toBeLessThan(0.05);

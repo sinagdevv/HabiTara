@@ -60,3 +60,18 @@
 .ld-measure dd { white-space: nowrap; } @media (max-width: 899px) { .ld-measure dd { font-size: 1.5rem; } .ld-measure dt { min-height: 2.2em; } }
 .ld-measure { gap: clamp(.8rem, 1.6vw, 1.6rem); } .ld-measure dd { font-size: clamp(1.5rem, 2.2vw, 2.2rem); }
 @media (max-width: 899px) { .ld-measure { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; } } @media (max-width: 420px) { .ld-measure dd { font-size: 1.3rem; } .ld-measure dt { font-size: .72rem; } }
+/* V5.2 brand + integrated opening */
+.ld-mark { display: inline-flex; align-items: center; gap: .5rem; }
+.ld-opening { position: fixed; inset: var(--ld-nav) 60% 0 0; z-index: 15; pointer-events: none; display: grid; place-items: center; }
+.ld-opening > * { pointer-events: auto; }
+.ld-word { display: grid; justify-items: start; gap: .6rem; opacity: 0; transform: translateY(12px); transition: opacity 1.1s var(--ease, ease), transform 1.1s var(--ease, ease); padding: 0 clamp(1rem, 3vw, 2.5rem); }
+.ld-word.on { opacity: 1; transform: none; }
+.ld-wordmark { font-family: var(--serif); font-size: clamp(3rem, 5.5vw, 5.4rem); line-height: 1; }
+.ld-wordmark i { color: var(--euc-ink); }
+.ld-tag { font-family: var(--serif); font-style: italic; font-size: clamp(1.2rem, 1.8vw, 1.6rem); color: var(--euc-ink); }
+.ld-skip { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 16; background: var(--paper); }
+.ld-skip span { opacity: .6; font-weight: 500; margin-left: .3rem; }
+/* while the opening plays, the page's text and navigation wait, then arrive together */
+.ld .ld-nav nav, .ld .ld-nav .ld-lang, .ld .ld-nav .btn, .ld main { transition: opacity .9s ease; }
+.ld[data-opening] .ld-nav nav, .ld[data-opening] .ld-nav .ld-lang, .ld[data-opening] .ld-nav .btn, .ld[data-opening] main { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .ld-word, .ld .ld-nav nav, .ld main { transition: none; } }

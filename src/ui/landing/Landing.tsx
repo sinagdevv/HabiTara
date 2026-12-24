@@ -5,11 +5,11 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useApp } from '@/store/app';
 import { usePrefs, useReducedMotion } from '@/store/prefs';
-import { useUi } from '@/store/ui';
 import { useT, LANGS } from '@/i18n';
 import { detectWebGL } from '@/lib/webgl';
 import { ClearanceDiagram } from '../diagrams/ClearanceDiagram';
-import type { Chapter } from './LandingScene';
+import { OPENING_S, type Chapter } from './LandingScene';
+import { Mark } from '../brand/Mark';
 import './landing.css';
 
 // Loaded only on capable screens: phones, Gaan and browsers without WebGL get still renders of the same scene instead.
@@ -29,6 +29,26 @@ export function Landing() {
   const [three, setThree] = useState(false);
   const [shift, setShift] = useState(0);
   const refs = useRef<(HTMLElement | null)[]>([]);
+  // V5.2 opening: plays inside this page, silently, on a first visit (or ?opening=1 / replay). Never on phones, Gaan, no-WebGL or reduced motion.
+  const [opening, setOpening] = useState(false);
+  const [filmT, setFilmT] = useState(0);
+  const decided = useRef(false);
+  const [settled, setSettled] = useState(false);                              // text waits until we know whether the opening plays (no flash)
+  const endOpening = () => { setOpening(false); usePrefs.getState().set({ introSeen: true }); };
+  useEffect(() => {
+    if (decided.current || !ready || !hydrated) return;
+    const q = window.matchMedia('(min-width: 900px)').matches && !usePrefs.getState().lite && detectWebGL();
+    decided.current = true; setSettled(true);
+    const asked = new URLSearchParams(window.location.search).get('opening') === '1';
+    if (q && !reduced && (asked || (!usePrefs.getState().introSeen && !useApp.getState().entered))) { setFilmT(0); setOpening(true); }
+    if (asked) window.history.replaceState(null, '', window.location.pathname);
+  }, [ready, hydrated]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (opening && filmT >= OPENING_S) endOpening(); }, [opening, filmT]);
+  useEffect(() => {
+    if (!opening) return;
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') endOpening(); };
+    window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k);
+  }, [opening]);
 
   useEffect(() => {
     const q = window.matchMedia('(min-width: 900px)');
@@ -42,15 +62,15 @@ export function Landing() {
 
   const hh = hydrated && entered ? households[active] : undefined;
   const resumeName = hh ? (hh.meta.kind === 'demo' ? t(`demo.${hh.meta.id}.name`) : hh.meta.name) : '';
-  // the film plays over the app's own stage at '/', so it mounts once there (never on this page)
-  const watch = () => { usePrefs.getState().setReplay(true); useUi.getState().setIntro('playing'); router.push('/'); };
-  const enter = () => router.push(hh ? '/' : '/start');
+  const watch = () => { window.scrollTo({ top: 0 }); setFilmT(0); setOpening(true); };
+  const enter = () => router.push(hh ? '/workspace' : '/start');
+  const word = opening && filmT > 7.6;                                        // the wordmark arrives as the camera pulls back
 
   return (
-    <div className="ld" data-chapter={chapter} data-three={three ? '1' : undefined}>
+    <div className="ld" data-chapter={chapter} data-three={three ? '1' : undefined} data-opening={opening || !settled ? '1' : undefined}>
       <a className="skip" href="#ld-main">{t('ld.skipTo')}</a>
       <header className="ld-nav">
-        <Link href="/welcome" className="ld-mark" aria-label="HabiTara">Habi<i>Tara</i></Link>
+        <Link href="/" className="ld-mark" aria-label="HabiTara"><Mark />Habi<i>Tara</i></Link>
         <nav aria-label="HabiTara">
           <a href="#ld-s1">{t('ld.nav.experience')}</a>
           <a href="#ld-s2">{t('ld.nav.how')}</a>
@@ -61,18 +81,25 @@ export function Landing() {
         <button className="btn sm" onClick={enter} data-testid="ld-enter-nav">{t('ld.enter')}</button>
       </header>
 
-      {three && <div className="ld-stage" aria-hidden="true"><LandingScene chapter={chapter} moved={moved} reduced={reduced} shift={0} /></div>}
+      {three && <div className="ld-stage" aria-hidden="true"><LandingScene chapter={chapter} moved={moved} reduced={reduced} shift={0} opening={opening} onT={setFilmT} /></div>}
 
-      <main id="ld-main">
+      {opening && (
+        <div className="ld-opening" aria-live="polite">
+          <div className={`ld-word${word ? ' on' : ''}`}><Mark size={56} /><p className="ld-wordmark">Habi<i>Tara</i></p><p className="ld-tag">{t('ld.tagline')}</p></div>
+          <button className="btn quiet sm ld-skip" onClick={endOpening} autoFocus data-testid="ld-skip">{t('ld.skip')} <span aria-hidden="true">Esc</span></button>
+        </div>
+      )}
+
+      <main id="ld-main" inert={opening}>
         <section className="ld-hero" ref={(el) => { refs.current[0] = el; }} data-ch="0">
           <div className="ld-copy">
             <h1 className="ld-h1" data-testid="ld-hero">{t('ld.hero.h')}</h1>
             <p className="ld-lede">{t('ld.hero.p')}</p>
             <div className="ld-acts">
               <button className="btn" onClick={enter} data-testid="ld-enter">{t('ld.enter')}</button>
-              <button className="btn quiet" onClick={watch} data-testid="ld-watch">{t('ld.watch')}</button>
+              {three && !reduced && <button className="btn quiet" onClick={watch} data-testid="ld-watch">{t('ld.watch')}</button>}
             </div>
-            {hh && <Link className="btn link ld-resume" href="/" data-testid="ld-resume">{t('ld.resumeName', { name: resumeName })}</Link>}
+            {hh && <Link className="btn link ld-resume" href="/workspace" data-testid="ld-resume">{t('ld.resumeName', { name: resumeName })}</Link>}
             <p className="ld-fine">{t('ld.fictional')}</p>
           </div>
           {!three && <Still name="reyes" alt={t('ld.fictional')} />}
@@ -118,7 +145,7 @@ export function Landing() {
           <div className="ld-acts">
             <Link className="btn" href="/start" data-testid="ld-demo">{t('ld.s6.demo')}</Link>
             <Link className="btn quiet" href="/start/new" data-testid="ld-create">{t('ld.s6.create')}</Link>
-            {hh && <Link className="btn quiet" href="/">{t('ld.resume')}</Link>}
+            {hh && <Link className="btn quiet" href="/workspace">{t('ld.resume')}</Link>}
           </div>
           <p className="ld-fine">{t('ld.foot')}</p>
         </section>
@@ -141,3 +168,4 @@ function Chapter({ n, refs, k, h, id, wide, children }: { n: number; refs: React
 
 // eslint-disable-next-line @next/next/no-img-element
 const Still = ({ name, alt }: { name: string; alt: string }) => <img className="ld-still" src={`/previews/${name}.webp`} alt={alt} width={640} height={420} loading="lazy" decoding="async" />;
+

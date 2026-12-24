@@ -94,3 +94,14 @@ Each item says what it blocks: **H** = the hackathon demonstration, **P** = a su
 - Film shot 4: the chair stops where the recorded route geometry stops it; in the Reyes model that is in the hallway approach, a little before the bathroom door frame.
 - Layout shift on landing load is 0.079 (under 0.1) and comes from the 3D canvas mounting.
 - Not verified: real phones, screen readers, listening tests, RTX 4060.
+
+
+## V5.2 limitations
+
+- The opening plays only on desktop-width screens with WebGL, outside Gaan and reduced motion. Phones and the fallbacks get the still landing page straight away (by design, to spare affordable phones).
+- The opening is silent. The project has no recorded audio assets and the brief rules out code-generated sound, so no sound control is offered on the landing page. The workspace keeps its existing optional (procedural) interface sounds, off by default.
+- `/` is now the landing page and the workspace Home is `/workspace`. Old bookmarks to `/` land on the landing page, where *Resume* is one click. All other deep links are unchanged; `/welcome` is an alias of `/`.
+- The opening reuses the existing film director's camera path compressed to about 12 s; the wheelchair is shown resting at the doorway rather than rolling.
+- The landing text is hidden for the instant before the page decides whether the opening plays (no flash). It depends on JavaScript, like the rest of the app.
+- Brand PNGs embed Newsreader/Manrope rendered at export time; the SVG wordmarks fall back to Georgia/Arial where those fonts are not installed (e.g. some GitHub viewers).
+- Research: the PSA 2024 internet-access figures were taken from the official release text but the PSA page could not be opened directly (HTTP 403); Philippine stroke incidence and caregiver-burden scale studies were not found in a verifiable form. See `docs/RESEARCH.md`.

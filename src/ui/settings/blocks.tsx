@@ -85,7 +85,7 @@ export function DemoBlock() {
   const restore = () => ui.ask({ title: t('set.demo.restoreTitle', { name: t(`demo.${sel}.name`) }), body: `<p>${esc(t('set.demo.restoreBody'))}</p>`, action: t('set.demo.restore'), run: () => { st.resetDemo(sel); st.say(t('set.demo.done')); } });
   const resetAll = () => ui.ask({ title: t('set.demo.resetAll') + '?', body: `<p>${esc(t('set.demo.resetAllBody'))}</p>`, action: t('set.demo.resetAll'), run: () => { st.resetAllDemos(); st.resetTutorial(); st.say(t('set.demo.done')); } });
   const live = () => ui.ask({ title: t('set.demo.live') + '?', body: `<p>${esc(t('set.demo.liveNote'))}</p>`, action: t('set.demo.live'),
-    run: () => { st.resetDemo('reyes'); st.selectHousehold('reyes'); st.resetTutorial(); st.setRole('family'); useUi.getState().setCompare(false); useUi.getState().stopPlay(); usePrefs.getState().setReplay(true); useUi.getState().setIntro('playing'); } });
+    run: () => { st.resetDemo('reyes'); st.selectHousehold('reyes'); st.resetTutorial(); st.setRole('family'); useUi.getState().setCompare(false); useUi.getState().stopPlay(); window.location.assign('/?opening=1'); } });
   return (
     <Block id="s-demo" title={t('set.demo.title')} note={t('set.demo.note')}>
       <div className="field" role="radiogroup" aria-label={t('set.demo.pick')}>
@@ -102,7 +102,7 @@ export function DemoBlock() {
       <div className="callout">
         <strong>{t('v5.pr.title')}</strong>
         <p className="small muted">{t('v5.pr.note')}</p>
-        <button className="btn" style={{ marginTop: '.6rem' }} onClick={() => { useUi.getState().setPresenting(true); router.push('/'); }} data-testid="present-start"><Icon name="play" size={16} />{t('v5.pr.start')}</button>
+        <button className="btn" style={{ marginTop: '.6rem' }} onClick={() => { useUi.getState().setPresenting(true); router.push('/workspace'); }} data-testid="present-start"><Icon name="play" size={16} />{t('v5.pr.start')}</button>
       </div>
       <div className="callout info">
         <strong>{t('set.demo.live')}</strong>
@@ -113,8 +113,8 @@ export function DemoBlock() {
         <button className="btn quiet" onClick={() => { if (isDemoActive) { st.resetDemo(active); st.say(t('set.demo.done')); } }} disabled={!isDemoActive} data-testid="restart-current">{t('set.demo.restartCurrent')}</button>
         <button className="btn quiet" onClick={restore} data-testid="restore-selected">{t('set.demo.restore')}</button>
         <button className="btn" onClick={resetAll} data-testid="reset-demo"><Icon name="retry" size={16} />{t('set.demo.resetAll')}</button>
-        <button className="btn quiet" onClick={() => { usePrefs.getState().setReplay(true); useUi.getState().setIntro('playing'); }}><Icon name="play" size={16} />{t('set.demo.replay')}</button>
-        <button className="btn quiet" onClick={() => { usePrefs.getState().set({ objectivesHidden: false }); usePrefs.getState().setReplay(true); useUi.getState().setIntro('playing'); st.say(t('v5.reset.guidedNote')); }} data-testid="restart-guided"><Icon name="tour" size={16} />{t('v5.reset.guided')}</button>
+        <button className="btn quiet" onClick={() => { window.location.assign('/?opening=1'); }}><Icon name="play" size={16} />{t('set.demo.replay')}</button>
+        <button className="btn quiet" onClick={() => { usePrefs.getState().set({ objectivesHidden: false }); window.location.assign('/?opening=1'); st.say(t('v5.reset.guidedNote')); }} data-testid="restart-guided"><Icon name="tour" size={16} />{t('v5.reset.guided')}</button>
       </div>
       <p className="small muted measure" data-testid="reset-scope">{t('v5.reset.scope')}</p>
       {isDemoActive && (

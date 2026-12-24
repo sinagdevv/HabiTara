@@ -125,7 +125,7 @@ export function SetupWizard() {
     }
     if (step < TOTAL) { commit(step + 1); setStep(step + 1); }
   };
-  const finish = () => { const hid = commit('complete'); const st = useApp.getState(); st.selectHousehold(hid); st.enter(); router.push('/'); };
+  const finish = () => { const hid = commit('complete'); const st = useApp.getState(); st.selectHousehold(hid); st.enter(); router.push('/workspace'); };
   const later = () => { commit(step); useApp.getState().enter(); router.push('/start'); };
 
   const plan = id ? undefined : tplPlan;

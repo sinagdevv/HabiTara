@@ -11,7 +11,7 @@ import { useT, htmlLang } from '@/i18n';
 import { detectWebGL } from '@/lib/webgl';
 import { registerOffline } from '@/offline/register';
 import { Icon } from './Icon';
-import { Intro } from './Intro';
+import { Mark } from './brand/Mark';
 import { Tour } from './Tour';
 import { Dock } from './Dock';
 import { Hero } from './Hero';
@@ -31,8 +31,8 @@ interface NavItem { href: string; key: string; icon: string }
 /** The five primary destinations. Each owns one or two pages; the pages keep their own URLs and show their (Filipino) names as section tabs. */
 interface Group extends NavItem { id: string; paths: string[]; tabs?: { href: string; key: string }[] }
 const GROUPS: Group[] = [
-  { id: 'home', href: '/', key: 'v5.nav.home', icon: 'overview', paths: ['/', '/profile', '/home', '/plan', '/plan/assistance'],
-    tabs: [{ href: '/', key: 'v5.tab.overview' }, { href: '/profile', key: 'v5.tab.profile' }, { href: '/home', key: 'v5.tab.edit' }, { href: '/plan', key: 'v5.tab.arrange' }] },
+  { id: 'home', href: '/workspace', key: 'v5.nav.home', icon: 'overview', paths: ['/workspace', '/profile', '/home', '/plan', '/plan/assistance'],
+    tabs: [{ href: '/workspace', key: 'v5.tab.overview' }, { href: '/profile', key: 'v5.tab.profile' }, { href: '/home', key: 'v5.tab.edit' }, { href: '/plan', key: 'v5.tab.arrange' }] },
   { id: 'rehearse', href: '/rehearse', key: 'v5.nav.rehearse', icon: 'rehearse', paths: ['/rehearse'] },
   { id: 'care', href: '/alaga', key: 'v5.nav.care', icon: 'day', paths: ['/alaga', '/day', '/care'],
     tabs: [{ href: '/alaga', key: 'v5.tab.alaga' }, { href: '/day', key: 'v5.tab.day' }, { href: '/care', key: 'v5.tab.family' }] },
@@ -43,12 +43,12 @@ const CLINICAL: NavItem[] = [
   { href: '/clinical/questions', key: 'team.nav.questions', icon: 'question' }, { href: '/clinical/summary', key: 'team.nav.summary', icon: 'summary' },
 ];
 const CLINICAL_FALLBACK: Record<string, string> = { 'team.nav.cases': 'Shared Cases', 'team.nav.assessment': 'Home Assessment', 'team.nav.plan': 'Care Plan Review', 'team.nav.questions': 'Questions', 'team.nav.summary': 'Summary' };
-const MODES: Record<string, StageMode> = { '/': 'overview', '/alaga': 'care', '/home': 'home', '/rehearse': 'rehearse', '/day': 'day', '/clinical/assessment': 'clinical' };
+const MODES: Record<string, StageMode> = { '/workspace': 'overview', '/alaga': 'care', '/home': 'home', '/rehearse': 'rehearse', '/day': 'day', '/clinical/assessment': 'clinical' };
 const TITLE_KEY: Record<string, string> = {
-  '/': 'nav.overview', '/profile': 'nav.kalagayan', '/home': 'nav.tahanan', '/rehearse': 'nav.lakbay', '/plan': 'nav.ayos', '/day': 'nav.araw', '/care': 'nav.katuwang', '/alaga': 'nav.alaga', '/review': 'nav.review',
+  '/workspace': 'nav.overview', '/profile': 'nav.kalagayan', '/home': 'nav.tahanan', '/rehearse': 'nav.lakbay', '/plan': 'nav.ayos', '/day': 'nav.araw', '/care': 'nav.katuwang', '/alaga': 'nav.alaga', '/review': 'nav.review',
   '/settings': 'nav.settings', '/help': 'nav.help', '/start': 'entry.title', '/start/new': 'wiz.title',
 };
-const NAV_SFX: Record<string, Sfx> = { '/': 'nav-overview', '/profile': 'nav-instructions', '/home': 'nav-home', '/rehearse': 'nav-rehearse', '/plan': 'nav-home', '/day': 'nav-day', '/care': 'nav-care', '/alaga': 'nav-day', '/instructions': 'nav-instructions', '/review': 'nav-review', '/settings': 'nav-settings', '/help': 'nav-help', '/clinical': 'nav-care' };
+const NAV_SFX: Record<string, Sfx> = { '/workspace': 'nav-overview', '/profile': 'nav-instructions', '/home': 'nav-home', '/rehearse': 'nav-rehearse', '/plan': 'nav-home', '/day': 'nav-day', '/care': 'nav-care', '/alaga': 'nav-day', '/instructions': 'nav-instructions', '/review': 'nav-review', '/settings': 'nav-settings', '/help': 'nav-help', '/clinical': 'nav-care' };
 
 export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname() || '/';
@@ -59,7 +59,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const prefs = usePrefs();
   const clinical = path.startsWith('/clinical');
   const entry = path === '/start' || path.startsWith('/start/');
-  const landing = path === '/welcome';
+  const landing = path === '/' || path === '/welcome';
   const mode: StageMode = MODES[path] ?? 'none';
   const isStage = mode !== 'none';
   const group = clinical ? undefined : GROUPS.find((g) => g.paths.includes(path));
@@ -69,10 +69,8 @@ export function Shell({ children }: { children: ReactNode }) {
   useEffect(() => { useApp.getState().hydrate(); usePrefs.getState().load(); registerOffline(); }, []);
   // V5.1: the film never starts on its own; it plays from the landing page (or Settings) when asked
   useEffect(() => { if (prefs.ready && ui.intro === 'pending') ui.setIntro('done'); }, [prefs.ready]); // eslint-disable-line react-hooks/exhaustive-deps
-  // a family that has not chosen a household yet: first the landing page; straight after the film, household selection
-  const filmPlayed = useRef(false);
-  useEffect(() => { if (ui.intro === 'playing') filmPlayed.current = true; }, [ui.intro]);
-  useEffect(() => { if (hydrated && prefs.ready && ui.intro === 'done' && !entered && path === '/') router.replace(filmPlayed.current ? '/start' : '/welcome'); }, [hydrated, prefs.ready, ui.intro, entered, path]); // eslint-disable-line react-hooks/exhaustive-deps
+  // V5.2: '/' is the landing page (with the opening); the workspace without a chosen household goes to household selection
+  useEffect(() => { if (hydrated && prefs.ready && !entered && path === '/workspace') router.replace('/start'); }, [hydrated, prefs.ready, entered, path]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { ui.setMode(mode); }, [mode]); // eslint-disable-line react-hooks/exhaustive-deps
   // opening the care team workspace directly (a link, a bookmark) means you are the care team; the tutorial asks you to switch yourself
   useEffect(() => { if (hydrated && clinical && role === 'family' && !ui.tourOpen) useApp.getState().setRole('clinician'); }, [hydrated, clinical]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -122,7 +120,7 @@ export function Shell({ children }: { children: ReactNode }) {
   useEffect(() => { audio.setMinute(minuteNow); }, [minuteNow]);
 
   const title = TITLE_KEY[path] ? t(TITLE_KEY[path]) : CLINICAL.find((c) => c.href === path) ? (translateOr(t, CLINICAL.find((c) => c.href === path)!.key)) : 'HabiTara';
-  const switchRole = (r: 'family' | 'clinician') => { useApp.getState().setRole(r); router.push(r === 'clinician' ? '/clinical' : '/'); };
+  const switchRole = (r: 'family' | 'clinician') => { useApp.getState().setRole(r); router.push(r === 'clinician' ? '/clinical' : '/workspace'); };
   const [narrow, setNarrow] = useState(false);
   useEffect(() => { const q = window.matchMedia('(max-width: 560px)'); const f = () => setNarrow(q.matches); f(); q.addEventListener('change', f); return () => q.removeEventListener('change', f); }, []);
   // phones: the demonstration families show just the surname (app-owned names only; names a family typed are never altered)
@@ -151,7 +149,7 @@ export function Shell({ children }: { children: ReactNode }) {
     <div className="app" data-present={ui.presenting && !entry ? '1' : undefined} data-journey={journey ? '1' : undefined} data-sub={group?.tabs ? '1' : undefined}>
       <a className="skip" href="#main">{t('shell.skip')}</a>
       <header className="hdr">
-        <Link href="/" className="mark" aria-label={t('shell.homeLabel')}><span>Habi<i>Tara</i></span></Link>
+        <Link href="/workspace" className="mark" aria-label={t('shell.homeLabel')}><Mark size={24} className="mark-icon" /><span>Habi<i>Tara</i></span></Link>
         {group?.tabs && (
           <nav className="tabs" aria-label={t(group.key)} data-tour="tabs">
             {group.tabs.map((x) => <Link key={x.href} href={x.href} aria-current={path === x.href ? 'page' : undefined}>{t(x.key)}</Link>)}
@@ -208,7 +206,6 @@ export function Shell({ children }: { children: ReactNode }) {
           {isStage ? (panelOpen && <aside className="panel" aria-label={title}><SheetHandle title={title} />{children}</aside>) : <main className="page">{children}</main>}
         </div>
       </div>
-      {hydrated && prefs.ready && ui.intro === 'playing' && <Intro />}
       {ui.tourOpen && <Tour />}
       {toast && <div className="toast" role="status" data-tone={toast.tone}>{toast.text}</div>}
       <ConfirmModal />
@@ -228,7 +225,7 @@ function JourneyBar() {
       <span className="jn-live" aria-hidden="true" />
       <button className="btn" data-testid={paused ? 'resume-route' : 'pause-route'} onClick={() => useUi.getState().pause(!paused)}><Icon name={paused ? 'play' : 'pause'} size={16} />{paused ? t('lakbay.resume') : t('lakbay.pause')}</button>
       <button className="btn quiet" onClick={() => useUi.getState().stopPlay()} data-testid="stop-route"><Icon name="stop" size={16} />{t('v4.jn.stop')}</button>
-      <button className="btn quiet" onClick={() => { useUi.getState().stopPlay(); router.push('/'); }}><Icon name="x" size={16} />{t('v4.jn.exit')}</button>
+      <button className="btn quiet" onClick={() => { useUi.getState().stopPlay(); router.push('/workspace'); }}><Icon name="x" size={16} />{t('v4.jn.exit')}</button>
     </div>
   );
 }

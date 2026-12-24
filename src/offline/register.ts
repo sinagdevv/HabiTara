@@ -1,6 +1,6 @@
 'use client';
 // Service worker registration. Production only: a dev server must never be cached.
-export const ROUTES_TO_WARM = ['/', '/welcome', '/start', '/profile', '/home', '/rehearse', '/plan', '/day', '/alaga', '/care', '/review', '/settings', '/help', '/clinical', '/clinical/assessment', '/clinical/plan', '/clinical/questions', '/clinical/summary'];
+export const ROUTES_TO_WARM = ['/', '/welcome', '/workspace', '/start', '/profile', '/home', '/rehearse', '/plan', '/day', '/alaga', '/care', '/review', '/settings', '/help', '/clinical', '/clinical/assessment', '/clinical/plan', '/clinical/questions', '/clinical/summary'];
 
 type Fn = () => void;
 const listeners = new Set<Fn>();

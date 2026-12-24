@@ -202,7 +202,8 @@ test.describe('first 24 hours', () => {
 });
 
 test.describe('demo, help, story', () => {
-  test('Restart live demonstration restores the scenario and returns to the opening, keeping preferences', async ({ page }) => {
+  test('Restart live demonstration restores the scenario and returns to the opening, keeping preferences', async ({ page }, info) => {
+    test.skip(info.project.name === 'mobile', 'V5.2: the real-time opening is desktop-only; phones land on the still landing page');
     await open(page, '/home');
     await selectObjectViaList(page, 'Dining area', 'Dining table');
     await page.getByTestId('viewport').focus(); await page.keyboard.press('ArrowDown');
@@ -212,11 +213,11 @@ test.describe('demo, help, story', () => {
     await page.getByTestId('restart-live').click();
     await expect(page.getByRole('alertdialog')).toContainText('Restores the Reyes family');
     await page.getByRole('alertdialog').getByRole('button', { name: 'Restart live presentation' }).click();
-    await expect(page.getByTestId('prelude')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByTestId('ld-skip')).toBeVisible({ timeout: 15_000 });                      // V5.2: the opening replays on the landing page
     await expect.poll(async () => (await saved(page))?.layout?.['dining-set']?.y ?? 209.5).toBe(209.5);
     expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('evening');
-    await page.getByTestId('begin-silent').click();                                                // a presenter may start without sound
     await page.keyboard.press('Escape');
+    await expect(page.getByTestId('ld-skip')).toHaveCount(0);
   });
 
   test('targeted demo resets work independently', async ({ page }) => {

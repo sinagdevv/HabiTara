@@ -1,11 +1,16 @@
 {
   "name": "HabiTara",
   "short_name": "HabiTara",
-  "description": "Rehearse the day before it happens. A fictional local prototype.",
+  "description": "Rehearse the day before it happens. Prepare the home and plan everyday care.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#F7F5EF",
   "theme_color": "#F7F5EF",
-  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }

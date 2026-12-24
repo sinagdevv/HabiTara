@@ -79,7 +79,7 @@ export function SettingsPage() {
       </Block>
 
       <Block id="s-motion" title="The opening" note="A short film that sets the scene. It plays once.">
-        <div className="row"><button className="btn quiet" onClick={() => { usePrefs.getState().setReplay(true); useUi.getState().setIntro('playing'); }}><Icon name="play" size={16} />Replay the opening</button></div>
+        <div className="row"><button className="btn quiet" onClick={() => { window.location.assign('/?opening=1'); }}><Icon name="play" size={16} />Replay the opening</button></div>
         <label className="check"><input type="checkbox" checked={p.cinematic} onChange={(e) => set({ cinematic: e.target.checked })} /><span>Cinematic camera movement<small>Gentle drift on the Overview and camera moves that follow the chair. Off keeps the camera still unless you move it.</small></span></label>
       </Block>
 
