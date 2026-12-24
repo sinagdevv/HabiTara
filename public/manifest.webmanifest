@@ -1,0 +1,11 @@
+{
+  "name": "HabiTara",
+  "short_name": "HabiTara",
+  "description": "Rehearse the day before it happens. A fictional local prototype.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F7F5EF",
+  "theme_color": "#F7F5EF",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

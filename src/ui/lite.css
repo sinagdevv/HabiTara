@@ -1,0 +1,29 @@
+/* Gaan: plain, light, no animation. */
+.lite { display: flex; flex-direction: column; background: var(--paper); }
+.lite-notice { position: relative; display: flex; gap: .4rem; align-items: center; padding: .3rem .75rem; border-bottom: 1px solid var(--line); background: var(--paper-2); color: var(--ink-2); }
+.lite-chip { font: 700 .875rem var(--sans); color: var(--ink); padding: .15rem .6rem; border: 1px solid var(--line-2); background: var(--paper); letter-spacing: .02em; }
+.lite-info { display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -6px 0; border: 0; background: transparent; color: var(--ink-2); cursor: pointer; border-radius: 50%; }
+.lite-info:hover { color: var(--ink); background: var(--paper-3); }
+.lite-info:focus-visible { outline: 3px solid var(--euc-ink); outline-offset: -4px; }
+.lite-pop { position: absolute; z-index: 5; left: .75rem; top: calc(100% + 4px); width: min(24rem, calc(100vw - 1.5rem)); padding: .8rem 1rem; background: var(--paper-3); border: 1px solid var(--line-2); color: var(--ink); }
+.lite-pop p { margin: 0 0 .5rem; font-size: 1rem; line-height: 1.45; }
+.lite-pop .lite-legend { font-size: .875rem; color: var(--ink-2); }
+.lite-pop-row { display: flex; gap: .5rem; flex-wrap: wrap; }
+.lite-pop-row .btn { min-height: 44px; }
+.lite-plan { position: relative; flex: 1; min-height: 0; padding: .5rem; }
+.plan-lite { width: 100%; height: 100%; display: block; touch-action: manipulation; }
+.plan-lite .lroom { stroke: none; cursor: pointer; fill: var(--paper-2); }
+.plan-lite .lroom.tile { fill: var(--euc-wash); }
+.plan-lite .lroom.cement { fill: var(--paper-3); }
+.plan-lite .lroom.on { fill: var(--honey-wash); }
+.plan-lite .lroom.ill { stroke: var(--ink-3); stroke-dasharray: 6 4; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.plan-lite .lwall rect { fill: var(--ink); }
+.plan-lite .lstep { fill: var(--mist); stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.plan-lite .lfur.mv { cursor: pointer; }
+.lite-flag { position: absolute; left: .75rem; top: .75rem; margin: 0; padding: .2rem .6rem; background: var(--honey-wash); color: var(--honey-ink); font-size: .875rem; border: 1px solid var(--honey); }
+.lite-bar { display: flex; flex-direction: column; gap: .5rem; padding: .6rem 1rem .8rem; border-top: 1px solid var(--line); max-height: 45%; overflow: auto; }
+.lite-rooms { display: flex; flex-wrap: wrap; gap: .35rem; }
+.lite-rooms .btn, .lite-pad .btn, .lite-pad .ibtn { min-height: 44px; min-width: 44px; }
+.lite-pad { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.offline-badge { font-size: .875rem; padding: .15rem .55rem; border: 1px solid var(--line-2); color: var(--ink-2); background: var(--paper-2); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .lite * { transition: none !important; animation: none !important; } }

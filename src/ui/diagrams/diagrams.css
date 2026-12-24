@@ -1,0 +1,40 @@
+/* Diagram system. Fills are soft natural tones, outlines one weight, and every mismatch also carries a hatch pattern so it reads in grayscale. */
+.dg { width: 100%; height: auto; display: block; max-height: 340px; color: var(--ink); overflow: visible; }
+.dg-t { fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.dg-t.terra { fill: var(--terra-ink); } .dg-t.muted { fill: var(--ink-3); }
+.dg-dim .ext, .dg-dim .run, .dg-dim .head, .dg-ext path { fill: none; stroke: var(--ink-2); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.dg-ext path { stroke-dasharray: 2 3; opacity: .7; }
+.dg-dim.terra .ext, .dg-dim.terra .run, .dg-dim.terra .head { stroke: var(--terra-ink); }
+.dg-dim.draw .run { animation: dg-draw 520ms var(--ease) both; }
+.dg-wall rect { fill: var(--ink-2); stroke: var(--ink); }
+.dg-furn rect { fill: var(--oak); stroke: var(--walnut); }
+.wc .fp { fill: var(--paper-3); stroke: var(--ink); }
+.wc .wheel { fill: var(--euc-wash); stroke: var(--ink); }
+.wc .seat { fill: var(--euc); stroke: var(--ink); }
+.wc .frame, .wc .back { fill: none; stroke: var(--ink); }
+.wc .foot, .wc .caster, .wc .hub { fill: var(--paper-2); stroke: var(--ink); }
+.wc.bad .fp { fill: var(--terra-wash); }
+.wc.ghost { opacity: .45; }
+.dg-excess rect { animation: dg-fade 360ms var(--ease) 520ms both; }
+.dg-stop { stroke: var(--terra-ink); stroke-width: 2.4; stroke-dasharray: 5 4; fill: none; }
+.dg-move path { fill: none; stroke: var(--ink-3); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.dg-tag { fill: var(--honey-wash); stroke: var(--honey-ink); stroke-width: 1.2; }
+.dg-approach { animation: dg-approach 900ms var(--ease) both; }
+.dg-area { fill: var(--euc-wash); stroke: var(--euc-ink); stroke-dasharray: 2 4; }
+.dg-swept { fill: none; stroke: var(--terra-ink); }
+.dg-turn.ok .dg-swept { stroke: var(--euc-ink); }
+.dg-lead { fill: none; stroke: var(--ink-3); stroke-width: 1.2; } .dg-lead.terra { stroke: var(--terra-ink); }
+/* step side view */
+.dg-ground { fill: none; stroke: var(--ink); }
+.dg-slab { fill: var(--oak); stroke: var(--walnut); stroke-width: 1.6; }
+.dg-step.bad .dg-slab { fill: var(--terra-wash); stroke: var(--terra-ink); }
+@keyframes dg-draw { from { stroke-dasharray: 0 999; } }
+@keyframes dg-approach { from { transform: translateY(var(--from, 60px)); opacity: .4; } }
+@keyframes dg-fade { from { opacity: 0; } }
+
+.ill { display: block; color: var(--ink); flex: none; }
+.ill .f-sage { fill: var(--euc-wash); } .ill .f-oak { fill: var(--paper-2); } .ill .f-terra { fill: var(--terra-wash); } .ill .f-honey { fill: var(--honey-wash); }
+.ill .f-sage-s { stroke: var(--euc-ink); } .ill .f-oak-s { stroke: var(--walnut); }
+.ill .ground { stroke: var(--line-2); stroke-width: 1.5; }
+.avatar { display: inline-grid; place-items: center; border-radius: 50%; font-family: var(--sans); font-weight: 700; flex: none; border: 1.5px solid var(--ink-2); color: var(--ink); letter-spacing: .02em; }
+.avatar.sage { background: var(--euc-wash); } .avatar.oak { background: var(--paper-2); } .avatar.honey { background: var(--honey-wash); } .avatar.terra { background: var(--terra-wash); }

@@ -1,0 +1,83 @@
+/* Care-team workspace, concerns and the Homegoing review. Tokens come from globals.css. */
+.concerns { display: grid; gap: 1rem; }
+.concern { padding: 1rem 0; border-top: 1px solid var(--line); }
+.concern .history ol { margin: .4rem 0 0; padding-left: 1.1rem; display: grid; gap: .45rem; }
+.concern.stale .stale-note { color: var(--terra-ink); }
+.concern.stale { background: repeating-linear-gradient(135deg, transparent 0 10px, var(--paper-2) 10px 11px); padding-inline: .6rem; }
+.concern input[type=text], .concern textarea, .concerns textarea { width: 100%; }
+
+.hg { max-width: 52rem; display: grid; gap: 1.6rem; }
+.hg-head { display: grid; gap: .6rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.hg-kicker { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 0; }
+.hg-title { font-family: var(--serif, 'Newsreader Variable', serif); font-size: clamp(2rem, 3vw + 1rem, 3rem); line-height: 1.05; margin: 0; }
+.hg h3 { font-size: 1.05rem; margin: 0 0 .5rem; border-bottom: 1px solid var(--line); padding-bottom: .25rem; }
+.hg-kv { display: grid; grid-template-columns: minmax(8rem, 14rem) 1fr; gap: .3rem 1.2rem; margin: 0; font-size: .92rem; }
+.hg-kv dt { color: var(--ink-2); overflow-wrap: anywhere; }
+.hg-kv dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.hg-row { display: contents; }
+.hg-plan { width: 100%; max-height: 22rem; background: #fff; border: 1px solid var(--line); }
+.hg .table td, .hg .table th { overflow-wrap: anywhere; }
+@media (max-width: 560px) { .hg-kv { grid-template-columns: 1fr; } .hg-kv dd { margin-bottom: .4rem; } .hg .table { font-size: .82rem; } }
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  html, body { background: #fff !important; color: #000 !important; }
+  .hdr, .rail, .tools, .toast, .noprint, .skip, .sheet-handle, .dock, .stagehost, button, form { display: none !important; }
+  .work, .page, .panel, .app, .body { display: block !important; position: static !important; overflow: visible !important; width: auto !important; height: auto !important; border: 0 !important; padding: 0 !important; }
+  .page-only .page { max-width: none; }
+  .hg { max-width: none; gap: 10pt; font-size: 10pt; color: #000; }
+  .hg-title { font-size: 24pt; }
+  .hg h3 { color: #000; border-bottom: 1px solid #000; break-after: avoid; }
+  .hg section { break-inside: avoid; }
+  .hg-keep { break-inside: avoid; }
+  .hg-plan { max-height: 80mm; border: 1px solid #000; }
+  .hg .table th { border-bottom: 1px solid #000; }
+  .hg .tag, .callout { border: 1px solid #000 !important; background: #fff !important; color: #000 !important; }
+  .hg a { color: #000; text-decoration: none; }
+  * { -webkit-print-color-adjust: economy; print-color-adjust: economy; }
+}
+
+/* ---------- Review v4: findings, numbered plan, folded summary ---------- */
+.rv { display: grid; gap: 1.6rem; max-width: 1180px; }
+.rv-head { display: grid; gap: .8rem; justify-items: start; }
+.rv-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 26rem); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.rv-list { display: grid; gap: 2rem; min-width: 0; }
+.rv-group { display: grid; gap: .8rem; align-content: start; }
+.rv-empty { padding: .4rem 0; }
+.rv-side { position: sticky; top: 1rem; }
+.rv-plan { margin: 0; display: grid; gap: .6rem; }
+.rv-ask { flex-wrap: nowrap; max-width: 40rem; margin-top: .8rem; }
+
+.fd { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: .4rem 1rem; padding: 1rem .8rem 1rem 1rem; border-top: 1px solid var(--line); position: relative; transition: background-color .2s var(--ease); }
+.fd[data-selected='true'] { background: var(--paper-2); box-shadow: inset 3px 0 0 var(--terra-ink); }
+.fd-vis { display: grid; place-items: center; align-self: start; min-height: 48px; color: var(--ink); }
+.fd-body { display: grid; gap: .45rem; min-width: 0; }
+.fd-title { font-size: 1.05rem; font-weight: 650; line-height: 1.3; }
+.fd-title button { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; }
+.fd-title button:hover { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.fd-n { flex: none; display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--terra-ink); color: #fff; font-size: .875rem; font-weight: 700; }
+.fd-result { color: var(--ink); }
+.fd-act { gap: .5rem; }
+.fd-more summary, .rv-more summary, .rv-print > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: .95rem; font-weight: 600; color: var(--ink-2); }
+.fd-more[open] summary { color: var(--ink); }
+.fd-more > * + * { margin-top: .6rem; }
+.fd-notes { margin: 0; padding-left: .9rem; border-left: 2px solid var(--line-2); }
+.rv-more, .rv-print { border-top: 1px solid var(--line); padding-top: .2rem; }
+.rv-more > * + * { margin-top: .6rem; }
+
+.pm-mk { cursor: pointer; outline: none; }
+.pm-mk .pm-dot { fill: var(--terra-ink); stroke: #fff; stroke-width: 3; transition: fill .15s var(--ease); }
+.pm-mk .pm-ring { fill: none; stroke: var(--ink); stroke-width: 3; opacity: 0; transition: opacity .15s var(--ease); }
+.pm-mk .pm-n { fill: #fff; font-weight: 700; pointer-events: none; font-family: var(--sans); }
+.pm-mk:hover .pm-ring, .pm-mk[data-active='true'] .pm-ring, .pm-mk:focus-visible .pm-ring { opacity: 1; }
+.pm-mk[data-active='true'] .pm-dot { fill: var(--ink); }
+.pm-mk:focus-visible .pm-ring { stroke: var(--euc-ink); stroke-dasharray: 6 4; }
+
+@media (max-width: 900px) {
+  .rv-cols { grid-template-columns: minmax(0, 1fr); }
+  .rv-side { position: static; order: -1; }
+  .rv-plan svg { max-height: 30svh; }
+  .fd { grid-template-columns: 4.2rem minmax(0, 1fr); padding-inline: .2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .fd, .pm-mk .pm-dot, .pm-mk .pm-ring { transition: none; } }
+@media print { .rv-print::details-content { content-visibility: visible; display: block; } .rv-print > summary { display: none; } .rv-print { border: 0; } .rv-print > :not(summary) { display: block !important; } }

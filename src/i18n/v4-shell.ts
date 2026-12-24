@@ -1,0 +1,31 @@
+import type { Dict } from './index';
+
+// V4 shell, navigation and shared strings.
+export const v4Shell: Dict = {
+  'v4.nav.home': { en: 'Home', fil: 'Simula' },
+  'v4.nav.space': { en: 'My Space', fil: 'Aking Espasyo' },
+  'v4.nav.rehearse': { en: 'Rehearse', fil: 'Mag-ensayo' },
+  'v4.nav.day': { en: 'My Day', fil: 'Aking Araw' },
+  'v4.nav.review': { en: 'Review', fil: 'Suriin' },
+  'v4.nav.teamShort': { en: 'Team', fil: 'Pangkat' },
+  'v4.nav.more': { en: 'More', fil: 'Higit pa' },
+  'nav.overview': { en: 'Overview', fil: 'Pangkalahatan' },
+  'v4.sheet.collapsed': { en: 'collapsed', fil: 'nakatiklop' },
+  'v4.sheet.half': { en: 'half open', fil: 'kalahating bukas' },
+  'v4.sheet.full': { en: 'fully open', fil: 'ganap na bukas' },
+  'v4.sheet.grip': { en: 'Details panel, {state}. Drag, or press Up and Down arrows.', fil: 'Panel ng detalye, {state}. I-drag, o pindutin ang Pataas at Pababa.' },
+  'v4.sheet.size': { en: 'Panel size', fil: 'Laki ng panel' },
+  'v4.sheet.collapse': { en: 'Collapse panel', fil: 'Itiklop ang panel' },
+  'v4.sheet.expand': { en: 'Expand panel', fil: 'Buksan nang mas malaki ang panel' },
+  'v4.jn.aria': { en: 'Journey controls', fil: 'Mga kontrol ng biyahe' },
+  'v4.jn.stop': { en: 'Stop', fil: 'Itigil' },
+  'v4.jn.exit': { en: 'Exit', fil: 'Lumabas' },
+  'v4.disclaimer': { en: 'These results are geometric. A modeled route does not mean the home is safe or accessible for a particular person, and none of this is clinical guidance. Every dimension is a fictional demonstration input.', fil: 'Heometriko lang ang mga resultang ito. Hindi nangangahulugang ligtas o madaling daanan ng isang partikular na tao ang bahay kahit may daan sa modelo, at hindi ito gabay na medikal. Kathang-isip ang lahat ng sukat sa demonstrasyon.' },
+  'v4.st.aria': { en: '{name}: the home. Arrow keys turn the camera, plus and minus zoom, T for top view, V to switch between 3D and the plan. Select a movable object to nudge it with the arrow keys.', fil: '{name}: ang tahanan. Iikot ng mga arrow key ang kamera, may-zoom ang plus at minus, T para sa tanaw mula sa itaas, V para magpalit ng 3D at plano. Pumili ng maililipat na gamit para itulak ito gamit ang mga arrow key.' },
+  'v4.hg.whatIf': { en: 'what-if', fil: 'kung sakali' },
+  'v4.hg.status': { en: 'Status', fil: 'Kalagayan' },
+  'v4.hg.notes': { en: 'Notes', fil: 'Mga tala' },
+  'v4.hg.journey': { en: 'Journey', fil: 'Biyahe' },
+  'v4.hg.now': { en: 'Now', fil: 'Ngayon' },
+  'v4.hg.original': { en: 'Original layout', fil: 'Orihinal na ayos' },
+};

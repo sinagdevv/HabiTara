@@ -1,0 +1,24 @@
+// Captures the visual-quality-gate evidence: camera angles, before/after the dining-table move, plan, evening light.
+import { chromium } from '@playwright/test';
+const browser = await chromium.launch({ channel: 'msedge', args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] });
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+await ctx.addInitScript(() => { try { if (!localStorage.getItem('habitara:v1:prefs')) localStorage.setItem('habitara:v1:prefs', JSON.stringify({ introSeen: true, quality: 'high' })); } catch {} });
+const page = await ctx.newPage();
+const key = async (k, n = 1) => { await page.evaluate(() => document.querySelector('[data-testid=viewport]').focus()); for (let i = 0; i < n; i++) await page.keyboard.press(k); await page.waitForTimeout(900); };
+const snap = (n) => page.screenshot({ path: `.evidence/${n}.png` });
+await page.goto('http://127.0.0.1:3200/home', { waitUntil: 'networkidle' }); await page.waitForTimeout(2500);
+await snap('ev-01-iso'); await key('t'); await snap('ev-02-top'); await key('i'); await key('e', 3); await snap('ev-03-rotated');
+await key('i'); await page.getByRole('button', { name: /Living room/ }).first().click(); await page.waitForTimeout(1800); await snap('ev-04-living-focus');
+await page.goto('http://127.0.0.1:3200/rehearse', { waitUntil: 'networkidle' });
+await page.getByRole('radio', { name: /Bedroom to dining/ }).click(); await page.waitForTimeout(2500); await page.getByTestId('run-route').click(); await page.waitForTimeout(9000); await snap('ev-05-before-move-sofa-gap');
+await page.goto('http://127.0.0.1:3200/home', { waitUntil: 'networkidle' });
+await page.getByRole('button', { name: /Dining area/ }).first().click(); await page.getByRole('button', { name: /Dining table/ }).first().click();
+await key('ArrowDown', 3); await page.goto('http://127.0.0.1:3200/rehearse', { waitUntil: 'networkidle' });
+await page.getByRole('radio', { name: /Bedroom to dining/ }).click(); await page.waitForTimeout(2500); await page.getByTestId('run-route').click(); await page.waitForTimeout(11000); await snap('ev-06-after-move-route-available');
+await page.getByRole('button', { name: /^Plan$/ }).click(); await page.waitForTimeout(1200); await snap('ev-07-plan-after');
+await page.goto('http://127.0.0.1:3200/day', { waitUntil: 'networkidle' });
+await page.evaluate(() => { const s = document.querySelector('[data-testid=time-slider]'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(s, 1170); s.dispatchEvent(new Event('input', { bubbles: true })); });
+await page.waitForTimeout(2500); await snap('ev-08-evening-6pm');
+await page.evaluate(() => { const s = document.querySelector('[data-testid=time-slider]'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(s, 1290); s.dispatchEvent(new Event('input', { bubbles: true })); });
+await page.waitForTimeout(2500); await snap('ev-09-night-9pm');
+await browser.close(); console.log('done');

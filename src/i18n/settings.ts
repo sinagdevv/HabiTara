@@ -1,0 +1,28 @@
+import type { Dict } from './index';
+
+export const settings: Dict = {
+  'gaan.label': { en: 'Gaan — Lightweight mode', fil: 'Gaan — Magaan na mode' },
+  'gaan.on': { en: 'A plain floor plan that works on any device. The same calculations as the 3D view.', fil: 'Simpleng plano ng bahay na gumagana sa kahit anong device. Pareho ang kalkulasyon sa 3D na tanaw.' },
+  'gaan.auto': { en: 'This browser cannot show 3D graphics, so the floor plan is shown. Everything still works.', fil: 'Hindi kayang magpakita ng 3D ng browser na ito, kaya plano ng bahay ang ipinapakita. Gumagana pa rin ang lahat.' },
+  'gaan.try3d': { en: 'Try the 3D view', fil: 'Subukan ang 3D na tanaw' },
+  'gaan.planLabel': { en: 'Floor plan of {name}', fil: 'Plano ng bahay ng {name}' },
+  'gaan.previewing': { en: 'Previewing a proposal. Findings below are for the current layout.', fil: 'Tinitingnan ang isang panukala. Ang mga natuklasan sa ibaba ay para sa kasalukuyang ayos.' },
+  'gaan.layout': { en: 'Layout shown', fil: 'Ayos na ipinapakita' },
+  'gaan.original': { en: 'Original', fil: 'Orihinal' },
+  'gaan.calculating': { en: 'Calculating…', fil: 'Kinakalkula…' },
+  'gaan.rooms': { en: 'Rooms', fil: 'Mga silid' },
+  'gaan.furniture': { en: 'Furniture you can move', fil: 'Mga kagamitang maaaring ilipat' },
+  'gaan.illustrative': { en: 'illustrative size', fil: 'halimbawang sukat' },
+  'gaan.move': { en: 'Move {name}', fil: 'Ilipat ang {name}' },
+  'gaan.up': { en: 'Move up', fil: 'Itaas' },
+  'gaan.down': { en: 'Move down', fil: 'Ibaba' },
+  'gaan.left': { en: 'Move left', fil: 'Pakaliwa' },
+  'gaan.right': { en: 'Move right', fil: 'Pakanan' },
+  'gaan.rotate': { en: 'Rotate', fil: 'Paikutin' },
+  'gaan.fine': { en: 'Fine steps (1 cm)', fil: 'Maliliit na hakbang (1 cm)' },
+  'gaan.setting': { en: 'Use Gaan — Lightweight mode', fil: 'Gamitin ang Gaan — Magaan na mode' },
+  'offline.badge': { en: 'Offline', fil: 'Offline' },
+  'offline.ready': { en: 'Available offline after this first load.', fil: 'Magagamit nang walang internet pagkatapos ng unang pag-load na ito.' },
+  'offline.update': { en: 'A new version is ready. Your saved work is kept.', fil: 'May bagong bersyon. Mananatili ang nakasave ninyong gawa.' },
+  'offline.reload': { en: 'Update now', fil: 'I-update ngayon' },
+};

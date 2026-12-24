@@ -1,0 +1,11 @@
+import { chromium } from '@playwright/test';
+const browser = await chromium.launch({ channel: 'msedge', args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] });
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
+await ctx.addInitScript(() => { try { if (!sessionStorage.getItem('v3seed')) { sessionStorage.setItem('v3seed', '1'); localStorage.setItem('habitara:v1:index', JSON.stringify({ ids: ['reyes', 'santos', 'delacruz'], active: 'reyes', entered: true })); localStorage.setItem('habitara:v1:prefs', JSON.stringify({ introSeen: true, quality: 'high' })); } } catch {} });
+const page = await ctx.newPage();
+await page.goto('http://127.0.0.1:3201/home', { waitUntil: 'networkidle' }); await page.waitForTimeout(2500);
+await page.getByRole('button', { name: /^Bathroom/ }).first().click(); await page.waitForTimeout(1200);
+await page.getByRole('button', { name: 'Bathroom door' }).first().click(); await page.waitForTimeout(1500);
+console.log(JSON.stringify(await page.evaluate(() => { const r = (s) => { const e = document.querySelector(s); return e ? JSON.stringify(e.getBoundingClientRect()) : null; }; return { selbar: r('.selbar'), tools: r('.tools'), stage: r('.stagewrap'), vis: getComputedStyle(document.querySelector('.selbar') ?? document.body).display }; })));
+await page.screenshot({ path: process.argv[2] });
+await browser.close();

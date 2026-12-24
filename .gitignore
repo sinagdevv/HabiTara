@@ -1,0 +1,12 @@
+node_modules
+.next
+.evidence
+*.tsbuildinfo
+next-env.d.ts
+.serena
+.next-dev
+
+# local, machine-specific
+.env*
+*.log
+scripts/patch*.py

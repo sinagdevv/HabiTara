@@ -1,0 +1,33 @@
+/* Shared 2D plan drawing (Gaan and the 3D stage's Plan view). Tokens only; strokes keep one screen weight at any zoom. */
+.pg, .pg * { vector-effect: non-scaling-stroke; }
+.pg { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.pg .fp { fill: var(--paper-3); stroke: var(--ink); }
+.pg .soft { fill: none; stroke-dasharray: 4 3; }
+.pg .fill { fill: var(--paper-2); }
+.pg .leaf { fill: var(--euc-wash); stroke: var(--euc-ink); }
+.pg .dot { fill: var(--ink); stroke: none; }
+.pg-hit { fill: transparent; stroke: none; }
+.pg-item { outline: none; }
+.pg-item:focus-visible .pg-hit { stroke: var(--euc-ink); stroke-width: 3; }
+.pg-item.on .fp { fill: var(--honey-wash); stroke: var(--terra-ink); stroke-width: 2.5; }
+.pg-t { font: 600 13px var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; font-variant-numeric: tabular-nums; vector-effect: none; }
+.pg-t.sm { font-size: 12px; font-weight: 500; } .pg-t.terra { fill: var(--terra-ink); } .pg-t.euc { fill: var(--euc-ink); }
+.pg-room { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 14px; }
+.pg-route { fill: none; stroke: var(--euc-ink); stroke-width: 3; stroke-dasharray: 9 6; stroke-linejoin: round; }
+.pg-route.bad { stroke: var(--terra-ink); }
+.pg-arrow { fill: none; }
+.pg-arrow .halo { stroke: var(--paper); stroke-width: 6; }
+.pg-arrow .a { stroke: var(--euc-ink); stroke-width: 2.6; } .pg-arrow.bad .a { stroke: var(--terra-ink); }
+.pg-pin .ring { fill: var(--paper); stroke: var(--euc-ink); stroke-width: 3; } .pg-pin .core { fill: var(--euc-ink); stroke: none; }
+.pg-pin.start .core { fill: var(--ink); } .pg-pin.start .ring { stroke: var(--ink); } .pg-pin.bad .ring { stroke: var(--terra-ink); }
+.pg-ob .gap { stroke: var(--terra-ink); stroke-width: 4; stroke-linecap: round; fill: none; }
+.pg-ob .sym { fill: var(--terra-wash); stroke: var(--terra-ink); stroke-width: 2.2; }
+.pg-ob .bang { stroke: var(--terra-ink); stroke-width: 2.6; fill: none; } .pg-ob .bd { fill: var(--terra-ink); stroke: none; }
+.pg-chair .fp { fill: var(--euc-wash); stroke: var(--euc-ink); stroke-dasharray: 5 3; }
+.pg-chair.bad .fp { fill: var(--terra-wash); stroke: var(--terra-ink); }
+.pg-badge circle.bg { fill: var(--euc-ink); stroke: var(--paper); stroke-width: 2; }
+.pg-badge.bad circle.bg { fill: var(--terra-ink); }
+.pg-badge path { stroke: var(--paper); fill: none; stroke-width: 2; }
+.pg-badge .hd { fill: var(--paper); stroke: none; }
+.pg-scale { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+.pg-item.hov .fp { stroke: var(--euc-ink); stroke-width: 2; }

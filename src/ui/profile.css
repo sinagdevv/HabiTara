@@ -1,0 +1,62 @@
+/* Kalagayan. Uses the global tokens; nothing here introduces new colours. */
+.kal { max-width: 880px; }
+.kal-body { display: grid; gap: 1.1rem; min-width: 0; }
+.kal .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; }
+.kal .err { color: var(--terra-ink); font-weight: 600; font-size: .875rem; min-height: 1.2em; }
+.kal details > summary { cursor: pointer; font-weight: 600; padding: .3rem 0; min-height: 44px; display: flex; align-items: center; gap: .4rem; }
+.kal .qlist li { display: flex; gap: .6rem; justify-content: space-between; align-items: center; }
+.kal .qlist li span { overflow-wrap: anywhere; }
+.kal .kal-time { max-width: 12rem; }
+
+/* guided flow: one group at a time */
+.kal-step { display: grid; gap: 1.4rem; padding-top: .5rem; max-width: 46rem; }
+.kal-prog { display: flex; align-items: center; gap: .7rem; }
+.kal-prog span { display: inline-flex; gap: 4px; }
+.kal-prog i { width: 22px; height: 3px; border-radius: 2px; background: var(--line-2); transition: background 200ms var(--ease); }
+.kal-prog i[data-on='true'] { background: var(--euc); }
+.kal-nav { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; padding-top: .4rem; }
+
+/* illustrated selectors (mobility radiogroup, activity toggles) shared with the setup wizard */
+.pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
+.pick-o { display: grid; justify-items: center; align-content: start; gap: .35rem; padding: .8rem .5rem .7rem; min-height: 44px; border: 1.5px solid var(--line-2); border-radius: var(--r); background: transparent; color: var(--ink); font: inherit; font-weight: 600; font-size: 1rem; text-align: center; cursor: pointer; transition: border-color 160ms var(--ease), background-color 160ms var(--ease); }
+.pick-o:hover { border-color: var(--ink-3); }
+.pick-o[aria-checked='true'], .pick-o[aria-pressed='true'] { border-color: var(--euc-ink); background: var(--euc-wash); box-shadow: inset 0 0 0 1px var(--euc-ink); }
+.pick-o:focus-visible, .pf-chip:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.pf-chip { min-height: 44px; padding: .4rem 1rem; border: 1.5px solid var(--line-2); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.pf-chip[aria-pressed='true'] { border-color: var(--euc-ink); background: var(--euc-wash); }
+
+/* summary: rows on the page, hairlines between, no cards */
+.kal-sum { display: grid; margin-top: 1rem; border-top: 1px solid var(--line); }
+.kal-row { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.kal-ico { min-height: 1px; display: grid; place-items: center; }
+.kal-mini { display: flex; flex-wrap: wrap; gap: .3rem; }
+.kal-val { min-width: 0; display: grid; gap: .15rem; }
+.kal-val h2 { font-weight: 600; font-size: .875rem; }
+.kal-big { font-family: var(--serif, inherit); font-size: 1.35rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.kal-notes { overflow-wrap: anywhere; max-width: 60ch; }
+.pf-tag { display: inline-block; padding: .1rem .55rem; border: 1.5px solid var(--ink-3); border-radius: 999px; font-weight: 600; font-size: .875rem; }
+.pf-tag.recorded { border-color: var(--euc-ink); background: var(--euc-wash); }
+.pf-tag.estimated { border-style: dashed; border-color: var(--honey-ink); background: var(--honey-wash); }
+.pf-tag.unknown { border-style: dotted; border-color: var(--terra-ink); }
+.kal-facts { margin-top: 1.2rem; }
+.kal .sum { grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); }
+.kal .sum dt, .kal .sum dd { text-align: left; overflow-wrap: anywhere; }
+.kal-q { margin-top: .6rem; }
+@media (max-width: 760px) {
+  .pick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kal-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .kal-ico { display: none; }
+  .kal .sum { grid-template-columns: minmax(0, 1fr); gap: .1rem; } .kal .sum dd { margin-bottom: .6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .pick-o, .kal-prog i { transition: none; } }
+.pick-o { position: relative; }
+.pick-o[aria-checked='true']::after, .pick-o[aria-pressed='true']::after { content: '\2713'; position: absolute; top: .35rem; right: .5rem; font-size: .95rem; font-weight: 700; color: var(--euc-ink); }
+
+/* V4.1: larger illustrated choices */
+.pick { gap: .9rem; }
+.pick-o { padding: 1rem .6rem .9rem; gap: .5rem; font-size: 1.05rem; line-height: 1.25; text-align: center; min-height: 11rem; background: var(--paper-3); border-color: var(--line-2); transition: border-color 150ms var(--ease), background-color 150ms var(--ease), transform 150ms var(--ease); }
+.pick-o svg.ill { width: min(100%, 132px); height: auto; }
+.pick-o:hover { background: var(--paper-2); }
+.pick-o:active { transform: translateY(1px); }
+.pick-o[aria-checked='true'], .pick-o[aria-pressed='true'] { background: var(--euc-wash); border-color: var(--euc-ink); box-shadow: inset 0 0 0 1.5px var(--euc-ink); font-weight: 700; }
+@media (max-width: 560px) { .pick { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; } .pick-o { min-height: 9.6rem; padding: .7rem .4rem .7rem; } .pick-o svg.ill { width: min(100%, 104px); } }

@@ -1,0 +1,8 @@
+.wcd { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 2rem; align-items: start; }
+.wcd-view { margin: 0; display: grid; gap: .6rem; min-width: 0; }
+.wcd .wcd-svg { max-height: 280px; }
+.wcd-view figcaption { display: flex; flex-wrap: wrap; gap: .1rem .7rem; align-items: baseline; }
+.wcd-dim.unk .dg-t { fill: var(--terra-ink); }
+.wcd-dim .run, .wcd-dim .head { transition: d 300ms var(--ease); }
+@media (max-width: 640px) { .wcd { grid-template-columns: minmax(0, 1fr); } .wcd .wcd-svg { max-height: 260px; } }
+.wcd-dim.unk .dg-t { font-size: 20px; }
