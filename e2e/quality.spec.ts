@@ -41,7 +41,7 @@ test('before/after comparison: honest when nothing changed, rich once furniture 
   await open(page, '/rehearse');
   await routeStatusOf(page, 'Bedroom to dining area');                                   // every journey is calculated before the compare view picks what to try
   await page.locator('nav.rail').getByRole('link', { name: 'Home', exact: true }).click();
-  await page.getByRole('link', { name: 'Edit', exact: true }).first().click();
+  await page.getByRole('link', { name: 'Edit my home' }).first().click();
   await page.getByRole('button', { name: /Compare original and proposed/ }).click();
   await expect(page.getByTestId('compare-empty')).toContainText('Nothing to compare yet');
   await page.getByTestId('try-rearranging').click();

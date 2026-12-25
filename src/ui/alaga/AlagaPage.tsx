@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useRouter } from 'next/navigation';
 import { useApp, useHousehold } from '@/store/app';
 import { houseOf, newId } from '@/store/model';
 import { useUi } from '@/store/ui';
@@ -35,11 +36,11 @@ export function AlagaPage() {
   const who = (id: string | null) => h.caregivers.find((c) => c.id === id)?.name ?? (id || '');
   useEffect(() => () => useUi.getState().setCareRoom(null), []);
 
+  const router = useRouter();
   const show = (r: Reminder) => {
     if (!r.room) return;
-    useUi.getState().setCareRoom(r.room);
-    useApp.getState().selectRoom(r.room);
-    useUi.getState().setSheet('collapsed');
+    useApp.getState().selectRoom(r.room);          // Home frames the selected room
+    router.push('/workspace');
   };
 
   if (editing) return <ReminderForm t={t} init={editing === 'new' ? null : editing} today={today} rooms={rooms} caregivers={h.caregivers} onDone={() => setEditing(null)} />;
@@ -79,10 +80,17 @@ export function AlagaPage() {
                   {med && (o.status === 'unconfirmed' || o.status === 'not-done') && <span className="al-warn" role="note">{t('al.missedNote')}</span>}
                   <div className="al-acts">
                     {canAct && <button className="btn sm" onClick={() => setRecording(o)} data-testid="alaga-record">{med ? t('al.taken') : t('al.doneBtn')}</button>}
-                    {canAct && <button className="btn quiet sm" onClick={() => alagaDo((x) => report(x, o, 'not-done', '', Date.now(), Date.now()))}>{t('al.notDone')}</button>}
-                    {canAct && day === today && o.status !== 'upcoming' && <button className="btn quiet sm" onClick={() => alagaDo((x) => snooze(x, o, 10, Date.now()))} data-testid="alaga-snooze">{t('al.snooze')}</button>}
                     {rec?.state && <button className="btn link sm" onClick={() => setRecording(o)} data-testid="alaga-correct">{t('al.correct')}</button>}
-                    {r.room && <button className="btn link sm" onClick={() => show(r)} data-testid="alaga-show">{t('al.show')}</button>}
+                    {(canAct || r.room) && (
+                      <details className="al-more">
+                        <summary className="btn link sm" data-testid="alaga-more">{t('al.more')}</summary>
+                        <div className="al-acts">
+                          {canAct && <button className="btn quiet sm" onClick={() => alagaDo((x) => report(x, o, 'not-done', '', Date.now(), Date.now()))}>{t('al.notDone')}</button>}
+                          {canAct && day === today && o.status !== 'upcoming' && <button className="btn quiet sm" onClick={() => alagaDo((x) => snooze(x, o, 10, Date.now()))} data-testid="alaga-snooze">{t('al.snooze')}</button>}
+                          {r.room && <button className="btn quiet sm" onClick={() => show(r)} data-testid="alaga-show">{t('al.show')}</button>}
+                        </div>
+                      </details>
+                    )}
                   </div>
                 </div>
               </li>

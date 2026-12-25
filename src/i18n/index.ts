@@ -21,6 +21,7 @@ import { v4Gaan } from './v4-gaan';
 import { v5 } from './v5';
 import { alaga } from './alaga';
 import { landing } from './landing';
+import { story } from './story';
 
 // Essential-journey localisation: English and Filipino. One dictionary file per feature so features can be written in parallel.
 // Rules: user-entered text (names, notes, diagnoses, family notes) is never translated; measurements and numbers are never altered.
@@ -29,7 +30,7 @@ export type Entry = { en: string; fil: string };
 export type Dict = Record<string, Entry>;
 export const LANGS: { id: Lang; label: string }[] = [{ id: 'en', label: 'English' }, { id: 'fil', label: 'Filipino' }];
 
-const ALL: Dict = { ...common, ...shell, ...entry, ...profile, ...home, ...lakbay, ...ayos, ...araw, ...katuwang, ...settings, ...v4Shell, ...v4Lakbay, ...v4Profile, ...v4Day, ...v4Space, ...v4Ayos, ...v4Home, ...v4Gaan, ...v5, ...alaga, ...landing };
+const ALL: Dict = { ...common, ...shell, ...entry, ...profile, ...home, ...lakbay, ...ayos, ...araw, ...katuwang, ...settings, ...v4Shell, ...v4Lakbay, ...v4Profile, ...v4Day, ...v4Space, ...v4Ayos, ...v4Home, ...v4Gaan, ...v5, ...alaga, ...landing, ...story };
 
 export type Vars = Record<string, string | number>;
 const fill = (s: string, v?: Vars) => (v ? s.replace(/\{(\w+)\}/g, (_, k) => (k in v ? String(v[k]) : `{${k}}`)) : s);

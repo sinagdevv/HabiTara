@@ -32,7 +32,7 @@ export const entry: Dict = {
   'wiz.step': { en: 'Step {n} of {total}', fil: 'Hakbang {n} ng {total}' },
   'wiz.saveLater': { en: 'Save and finish later', fil: 'I-save at tapusin sa susunod' },
   'wiz.s1': { en: 'Who is coming home?', fil: 'Sino ang uuwi?' },
-  'wiz.s2': { en: 'What help will they need?', fil: 'Anong tulong ang kakailanganin niya?' },
+  'wiz.s2': { en: 'How do they usually move around?', fil: 'Paano siya karaniwang kumikilos?' },
   'wiz.s3': { en: 'What is the home like?', fil: 'Ano ang itsura ng tahanan?' },
   'wiz.s4': { en: 'Which journeys matter most?', fil: 'Aling mga biyahe ang pinakamahalaga?' },
   'wiz.s5': { en: 'Who can help?', fil: 'Sino ang makakatulong?' },

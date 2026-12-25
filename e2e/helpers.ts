@@ -52,7 +52,7 @@ export async function selectRoute(page: Page, routeLabel: string) {
   await (await routeOption(page, routeLabel)).click();
 }
 
-/** Press Begin journey and wait until the chair has stopped or arrived (the Begin/Replay button returns). */
+/** Press Start rehearsal and wait until the chair has stopped or arrived (the Begin/Replay button returns). */
 export async function beginRoute(page: Page) {
   await page.getByTestId('run-route').click();
   await expect(page.getByTestId('pause-route')).toBeVisible();

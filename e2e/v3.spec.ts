@@ -51,7 +51,7 @@ test.describe('households', () => {
     await page.getByTestId('wiz-later').click();
     await expect(page).toHaveURL(/\/start$/);
     await page.getByRole('link', { name: 'Continue setup' }).click();
-    await expect(page.getByRole('heading', { name: 'What help will they need?' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'How do they usually move around?' })).toBeVisible();
     await page.getByRole('radio', { name: 'Unsure' }).check();                                    // an unknown answer is allowed
     await page.getByTestId('wiz-next').click();
     await expect(page.getByRole('heading', { name: 'What is the home like?' })).toBeVisible();

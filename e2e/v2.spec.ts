@@ -13,7 +13,7 @@ test.describe('overview', () => {
       await page.addStyleTag({ content: '.tools{display:none!important}' });
       // the narrative blocks of the hero (not the roadmap, whose illustrations are saturated on purpose): each must be free of house pixels
       const boxes = [];
-      for (const sel of ['.hero > .eyebrow', '.hero > h1', '.hero > .hv4-ask', '.hero > .row', '.hero > .alt']) {
+      for (const sel of ['.hero > .eyebrow', '.hero > h1', '.hero > .hv4-ask', '.hero > .row', '.hero > .hv6-next']) {
         const b = await page.locator(sel).first().boundingBox();
         if (b) boxes.push(b);
       }
@@ -54,7 +54,7 @@ test.describe('overview', () => {
 test.describe('sound', () => {
   test('muted by default: navigating creates no audio context and plays nothing', async ({ page }) => {
     await open(page, '/');
-    await page.getByRole('link', { name: 'Edit', exact: true }).first().click();
+    await page.getByRole('link', { name: 'Edit my home' }).first().click();
     await page.getByRole('link', { name: 'Rehearse' }).first().click();
     const a = await audioState(page);
     expect(a.state).toBe('none'); expect(a.debugActive).toBe(0);

@@ -488,3 +488,4 @@ html[data-lite='true'] * { transition-duration: .01ms !important; animation-dura
 .mark-icon { flex: none; }
 .print-brand { display: none; font-family: var(--serif); font-size: 1.2rem; align-items: center; gap: .4rem; }
 @media print { .print-brand { display: flex; } }
+.tabs.crumb { display: flex; gap: .9rem; align-items: center; } .tabs.crumb span { color: var(--ink-2); font-family: var(--serif); }

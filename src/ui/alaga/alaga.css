@@ -64,3 +64,4 @@ input[type='time'], input[type='date'] { width: 100%; border: 1px solid var(--li
 .pp-card { max-height: 100%; overflow: auto; overscroll-behavior: contain; }
 @media (max-width: 700px) { .pp { left: .5rem; top: .5rem; max-width: calc(100% - 1rem); } .pp-chip { min-height: 40px; } }
 @media (max-width: 700px) { .pp { bottom: auto; } .pp-card { max-height: 11.5rem; } }
+.al-more > summary { list-style: none; cursor: pointer; } .al-more > summary::-webkit-details-marker { display: none; } .al-more[open] > summary { color: var(--ink-2); }

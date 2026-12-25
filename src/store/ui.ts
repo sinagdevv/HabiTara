@@ -4,7 +4,7 @@ import { audio } from '@/audio/AudioManager';
 
 export type SheetState = 'collapsed' | 'half' | 'full';
 export interface PrimaryAction { label: string; run: () => void; disabled?: boolean; icon?: string }
-export type StageMode = 'overview' | 'home' | 'rehearse' | 'day' | 'care' | 'clinical' | 'none';
+export type StageMode = 'overview' | 'home' | 'rehearse' | 'day' | 'care' | 'story' | 'clinical' | 'none';
 
 interface UiState {
   mode: StageMode; setMode: (m: StageMode) => void;
@@ -26,6 +26,8 @@ interface UiState {
   presenting: boolean; setPresenting: (v: boolean) => void;
   /** The person whose card is open: 'patient' or a caregiver id. */
   person: string | null; setPerson: (v: string | null) => void;
+  /** Story mode: the current stage (1..7), so the house can show only what that stage is about. */
+  storyStage: number; setStoryStage: (n: number) => void;
 }
 
 export const useUi = create<UiState>((set) => ({
@@ -45,4 +47,5 @@ export const useUi = create<UiState>((set) => ({
   careRoom: null, setCareRoom: (careRoom) => set({ careRoom }),
   presenting: false, setPresenting: (presenting) => set({ presenting }),
   person: null, setPerson: (person) => set({ person }),
+  storyStage: 0, setStoryStage: (storyStage) => set({ storyStage }),
 }));

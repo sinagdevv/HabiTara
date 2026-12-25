@@ -87,11 +87,29 @@ export function CarePage() {
       </section>
 
       <section aria-labelledby="free">
-        <h2 id="free" className="h2">{t('v4.dy.whoIsFree')}</h2>
-        <CaregiverAvailabilityMatrix m={m} conflicts={conflicts} selectedId={member} onSelect={setMember} onAdd={() => { setEditor('new'); setMember(null); }} />
-        {sel && !editing && <MemberDetail m={m} c={sel} conflicts={conflicts} onEdit={() => setEditor(sel.id)} onClose={() => setMember(null)} />}
-        {editing && <div style={{ marginTop: '1rem' }}><MemberEditor key={editor} target={editing} onClose={() => setEditor(null)} /></div>}
-        {h.caregivers.length > 0 && <details className="dy-more" style={{ marginTop: '.8rem' }}><summary>{t('v4.dy.asTable')}</summary><div style={{ paddingTop: '.8rem' }}><AvailabilityTable /></div></details>}
+        <h2 id="free" className="h2">{t('v7.fam.day')}</h2>
+        {/* V7: the day first (time · activity · who · status); everyone's hours are the detailed view */}
+        <ol className="kw-day" data-testid="family-day">
+          {[...h.tasks].filter((k) => k.place !== 'away').sort((a, b) => a.start - b.start).map((k) => {
+            const who = h.caregivers.find((c) => c.id === h.assignments[k.id]), req = h.requests[k.id];
+            const asked = req?.status === 'requested' ? h.caregivers.find((c) => c.id === req.caregiverId) : undefined;
+            return (
+              <li key={k.id} data-open={!who ? '1' : undefined}>
+                <time>{fmtTime(k.start)}</time><span>{N(k.title)}</span>
+                <b>{who ? who.name.split(' ')[0] : asked ? `${asked.name.split(' ')[0]} · ${t('st.5.asked')}` : t('st.5.nobody')}</b>
+              </li>
+            );
+          })}
+        </ol>
+        <details className="dy-more" style={{ marginTop: '.8rem' }}>
+          <summary>{t('v7.fam.hours')}</summary>
+          <div style={{ paddingTop: '.8rem' }}>
+            <CaregiverAvailabilityMatrix m={m} conflicts={conflicts} selectedId={member} onSelect={setMember} onAdd={() => { setEditor('new'); setMember(null); }} />
+            {sel && !editing && <MemberDetail m={m} c={sel} conflicts={conflicts} onEdit={() => setEditor(sel.id)} onClose={() => setMember(null)} />}
+            {editing && <div style={{ marginTop: '1rem' }}><MemberEditor key={editor} target={editing} onClose={() => setEditor(null)} /></div>}
+            {h.caregivers.length > 0 && <div style={{ paddingTop: '1rem' }}><AvailabilityTable /></div>}
+          </div>
+        </details>
       </section>
 
       <section id="acts" aria-labelledby="actsh">

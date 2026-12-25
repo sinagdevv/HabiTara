@@ -1,4 +1,18 @@
-# Navigation (V5)
+# Navigation (V6)
+
+![User flow](images/userflow-v6.svg)
+
+| Destination | URL | What you do there |
+|---|---|---|
+| Landing | `/` (alias `/welcome`) | opening (once per session), *Get started*, *Try a demo*, *Continue my home* |
+| Home | `/workspace`; sub-pages `/profile`, `/home` (editor), `/plan` (rearrange) | see who is coming home, what needs attention, and the one next step; sub-pages show "← Home" |
+| Rehearse | `/rehearse` | pick a route, *Start rehearsal*, read the result, explore alternatives |
+| Daily Care | `/alaga` (Today's care), `/day` (Day plan), `/care` (Family) | today's agenda; the simulated day; who can help |
+| Review | `/review` | concerns, care records, printable summary |
+
+Settings and Help stay in the rail utilities and the phone "More" menu. Editing tools appear only in the editor (`/home`); leaving it clears selections.
+
+## Previous: V5 navigation
 
 Four primary destinations (rail on desktop, four-item bottom bar on phones). Tabs use plain words; the Filipino feature names stay as page titles.
 

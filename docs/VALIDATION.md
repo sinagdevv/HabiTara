@@ -239,3 +239,18 @@ Changed existing tests (entry steps only, assertions unchanged): `core.spec.ts` 
 | Metadata | favicon SVG/PNG, Apple touch icon, PWA icons (192, 512, maskable), manifest, Open Graph and Twitter tags all served (HTTP 200) | — |
 
 Changed tests (routes only, assertions kept): helpers map `/` to `/workspace` for the workspace Home; "the opening" tests rewritten for the automatic landing-page opening (no choice screen, silent, Skip, never replays by itself, replay from landing/Help/Settings). Research: Leones et al. (2021) figures checked against the full PDF.
+
+# V6 validation (2026-12-25, final production build)
+
+| Check | Result | Evidence |
+|---|---|---|
+| Unit | 211 / 211 | `.evidence/v6/unit.txt` |
+| E2E desktop, full suite | 135 passed, 2 skipped, 0 failed | `.evidence/v6/e2e-desktop.txt` |
+| E2E mobile, full suite | 130 passed, 7 skipped (desktop-only opening and pointer tests), 0 failed | `.evidence/v6/e2e-mobile.txt` |
+| New V6 tests | Try a demo opens Reyes in one click; Get started opens setup; opening once per session (new tab replays, refresh and deep links do not, returning visitors included); no editing bar in Daily Care after selecting furniture in the editor; Home never shows editing tools | `e2e/v51.spec.ts` |
+| Accessibility (axe) on `/`, EN/FIL × 1366/390 × 3D/Gaan | 8 scans, 0 violations | `.evidence/v6/axe-landing.json` |
+| Opening, production, 1440×900 and 390×844 | desktop: wordmark → plan → walls → furniture → landing in ~7 s, one canvas, 0 errors, video + 0.5 s frames; phone: no canvas, still landing | `.evidence/v6/opening-1440/`, `opening-390/` (`*.webm`) |
+| Recorded first-time demo (new tab → opening → Try a demo → Home → rehearsal → 8 cm → alternatives → Today's care → record → Review) | all 9 steps pass, 0 errors | `.evidence/v6/demo-recording/` (`*.webm` + step screenshots) |
+| Click counts (scripted, same flows) | Reyes Home 3 → 1 · obstruction result 5 → 3 · reminder recorded 6 → 4 · home editor 4 → 2 | `.evidence/v6/clicks-before.txt` (live V5.2), `clicks-after.txt` |
+
+Changed tests (behaviour changes, assertions kept): opening tests for per-session autoplay and no landing replay button; Get started now goes to `/start/new`; Daily Care tab names; Home sub-pages show "← Home" instead of tabs; *Edit my home* link replaces the Edit tab; snooze/show-in-house are under *More*; *Start rehearsal* label; wizard step-2 wording; overlap test targets the new task list. Not tested: real phones, screen readers, families. Fewer clicks is not evidence of better usability on its own.

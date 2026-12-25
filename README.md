@@ -27,6 +27,10 @@ This research describes the problem. It does not validate HabiTara; see [docs/RE
 
 ## The experience
 
+Opening the site plays a short, silent opening in which the HabiTara wordmark becomes the fictional Reyes house: the letters tip over, slide onto the wall lines of the floor plan, the walls rise and the furniture settles. Then one headline and two actions: **Get started** or **Try a demo**.
+
+<p align="center"><img src="docs/images/userflow-v6.svg" alt="User flow: opening, landing, Home with one next step, then Rehearse, Daily Care and Review" width="900"></p>
+
 <p align="center"><img src="docs/images/workflow.svg" alt="Workflow: Prepare, Rehearse, Adapt, Daily Care, Review" width="900"></p>
 
 | Rehearse: will the wheelchair fit? | Daily Care: recorded reminders |
@@ -102,12 +106,12 @@ npm run e2e          # browser tests (Playwright, installed Microsoft Edge, one 
 
 All checks are automated; none involve human participants.
 
-| Check | V5.1 (24 Dec 2026) | V5.2 (this release) |
+| Check | V5.1 (24 Dec 2026) | V6 (this release) |
 |---|---|---|
 | Unit tests | 211 / 211 | 211 / 211 |
-| Browser tests, desktop / mobile emulation | 135 passed, 2 skipped / 136 passed, 1 skipped | full suites run; 3 route-related failures fixed and re-checked (details in [VALIDATION](docs/VALIDATION.md)) |
+| Browser tests, desktop / mobile emulation | 135 passed, 2 skipped / 136 passed, 1 skipped | 135 passed, 2 skipped / 130 passed, 7 skipped; 0 failed |
 | Accessibility (axe, WCAG 2 A/AA) | 0 violations on the scanned screens | landing page: 8 scans, 0 violations |
-| Rendering (Edge, integrated Intel GPU) | film median ~21 ms per frame | opening median 13.8 ms per frame, one canvas |
+| Rendering (Edge, integrated Intel GPU) | film median ~21 ms per frame | opening ~7 s, one canvas (see VALIDATION) |
 
 Not yet verified: real phones, screen readers, older-adult usability, clinical review, and reminder delivery while the app is closed.
 

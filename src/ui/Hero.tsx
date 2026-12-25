@@ -11,8 +11,6 @@ import { equipmentState } from '@/domain/equipment';
 import { daysUntil, unconfirmed } from '@/domain/profile';
 import { useT, useLang } from '@/i18n';
 import { routeItems, scheduleItems } from '@/domain/findings';
-import { PreparationRoadmap } from './home-v4/PreparationRoadmap';
-import { prepStates } from './home-v4/roadmap';
 import './home-v4/home-v4.css';
 import { Icon } from './Icon';
 import { usePrefs } from '@/store/prefs';
@@ -56,15 +54,7 @@ export function Hero() {
 
   // the review step counts findings nobody has reviewed or flagged
   const items = useMemo(() => [...routeItems(byId, h.structural), ...scheduleItems(h.tasks, h.caregivers, sched)], [byId, h.structural, h.tasks, h.caregivers, sched.assignments, sched.transportArranged, away]); // eslint-disable-line react-hooks/exhaustive-deps
-  const states = prepStates({
-    profileGaps: gapList, equipmentMissing: eq.kind === 'missing',
-    setupComplete: !setupOpen, rooms: house.rooms.length, illustrativeRooms: house.rooms.filter((r) => r.illustrative).length,
-    routes: { total: house.routes.length, checked: results.length, obstructed: obstructed.length, needsMeasure, rehearsed: Object.keys(h.rehearsed).length },
-    tasks: h.tasks.length, needSomeone, otherConflicts: conflicts.length - needSomeone,
-    review: { total: items.length, open: items.filter((i) => !h.reviewed[i.id] && !h.flagged[i.id]).length, shared: !!h.sharedAt },
-    reminders: { total: h.alaga?.reminders.length ?? 0, unconfirmed: h.alaga ? occurrencesOn(h.alaga, dateKey(new Date()), Date.now()).filter((o) => o.status === 'unconfirmed').length : 0 },
-  });
-  const hidden = usePrefs((p) => p.objectivesHidden);
+
 
   const plural = (key: string, n: number) => t(`${key}.${n === 1 ? 'one' : 'other'}`, { n: lang === 'en' && n < 10 && !key.includes('.c.') ? EN_WORDS[n] : n });
   // one next action: the most useful thing to do now
@@ -83,7 +73,6 @@ export function Hero() {
     act.kind !== 'acts' && needSomeone ? plural('v4.hm.c.acts', needSomeone) : '',
     act.kind !== 'details' && act.kind !== 'measure' && gaps ? plural('v4.hm.c.details', gaps) : '',
   ].filter(Boolean);
-  const demoKey = h.meta.demoKey;
 
   return (
     <div className="hero hv4 rise" ref={box}>
@@ -94,17 +83,13 @@ export function Hero() {
         <Link href={act.href} className="btn" data-tour="begin" onClick={act.run}>{act.kind !== 'setup' && <Icon name="rehearse" size={20} />}{act.cta}</Link>
       </div>
       {also.length > 0 && <p className="hv4-also">{t('v4.hm.also')}: {also.join(' · ')}</p>}
-      {hidden ? <button className="btn link sm" onClick={() => usePrefs.getState().set({ objectivesHidden: false })} data-testid="objectives-show">{t('v5.obj.show')}</button> : (
-        <>
-          <PreparationRoadmap states={states} />
-          <p className="hv4-obj small muted"><span className="obj-t">{t('v5.obj.note')} </span><button className="btn link sm" onClick={() => usePrefs.getState().set({ objectivesHidden: true })} data-testid="objectives-skip">{t('v5.obj.skip')}</button></p>
-        </>
-      )}
-      <div className="alt">
-        <Link href="/home" className="btn quiet" style={{ minHeight: 44 }}>{t('ov.explore')}</Link>
-        <button onClick={() => ui.setTour(true)}>{demoKey ? t(`demo.${demoKey}.guided`) : t('ov.guided')}</button>
-        <Link href="/clinical" onClick={() => useApp.getState().setRole('clinician')}>{t('ov.team')}</Link>
-      </div>
+      {/* V6: one recommended next step above; the rest of the home's work is three plain links, not a roadmap */}
+      <ul className="hv6-next" aria-label={t('v6.hm.more')}>
+        <li><Link href="/home" data-testid="hm-edit">{t('v6.hm.edit')}</Link></li>
+        <li><Link href="/profile" data-testid="hm-profile">{t('v6.hm.profile', { name })}</Link></li>
+        <li><Link href="/alaga" data-testid="hm-care">{t('v6.hm.care')}</Link></li>
+      </ul>
+      <p className="hv4-obj small muted">{t('v5.obj.note')} <button className="btn link sm" onClick={() => ui.setTour(true)}>{h.meta.demoKey ? t(`demo.${h.meta.demoKey}.guided`) : t('ov.guided')}</button></p>
       {role === 'clinician' && <p className="hv4-note">{t('ov.viewingTeam')}</p>}
       {h.meta.kind === 'demo' && <p className="hv4-note">{t('v4.hm.notice')}</p>}
     </div>

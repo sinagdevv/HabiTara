@@ -71,7 +71,7 @@ export function useModel(): Model {
 /** Where the patient sits right now, given the workspace. Shared by the 2D plan and the 3D scene. Null when no honest pose exists. */
 export function restPoseFor(m: Model, mode: string): Pose | null {
   const { h } = m, house = houseOf(h), layout = effectiveLayout(h.layout, h.assumptions);
-  if (mode === 'rehearse') return equipmentState(h.profile.equipment, h.assumptions).kind === 'ok' ? m.route?.from ?? null : null;   // no chair is drawn without recorded dimensions
+  if (mode === 'rehearse' || mode === 'story') return equipmentState(h.profile.equipment, h.assumptions).kind === 'ok' ? m.route?.from ?? null : null;   // no chair is drawn without recorded dimensions
   const roomPose = (id: string): Pose | null => { const r = house.rooms.find((x) => x.id === id); return r ? { x: r.x + r.w / 2, y: r.y + r.h / 2, h: 0 } : null; };
   const homeAnchor = house.routes[0] ? anchorPose(house.routes[0].from, layout, h.assumptions, house) : null;
   if (mode === 'day') {

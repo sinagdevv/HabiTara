@@ -152,3 +152,27 @@ Backup of the V5.1 source: `Desktop/HabiTara-backups/v51-final-20261224-195423`.
 # V5.2 — Seamless entry, brand identity, research (2026-12-24)
 
 `/` is the landing page with an automatic, silent ~12 s opening in the same canvas (Skip / Esc; never replays by itself; replay from the landing page, Help, Demo mode). Workspace Home moved to `/workspace`; `/welcome` is an alias; returning visitors get *Resume*. The old prelude/film overlay (`Intro.tsx`) was removed. New mark and brand assets (`docs/BRAND.md`, `public/brand/`), favicon, PWA icons, Open Graph. Literature review and problem-to-feature matrix in `docs/RESEARCH.md`. README redesigned with screenshots and diagrams (`docs/images/`).
+
+# V6 — Simpler experience and the signature opening (2026-12-24/25)
+
+Backup before V6: `Desktop/HabiTara-backups/v52-pre-v6-20261224-221137`. Not pushed or deployed (awaiting approval).
+
+- **Opening:** the HabiTara wordmark (extruded block letters) tips over and slides stroke by stroke onto the real wall lines of the Reyes plan, the walls rise, furniture settles, Ernesto appears, and the landing page arrives (about 7 s, `src/ui/landing/WordToHouse.tsx`, `HouseScene` `build`/`held`/`extra`). Plays automatically once per browsing session (`sessionStorage`, no permanent flag): a new tab plays it, a refresh or internal navigation does not, deep links are never interrupted. Full-viewport during the opening, then the stage settles into its column. Skip/Esc, silent, reduced-motion/phone/Gaan/no-WebGL fallbacks. The landing page no longer has a replay button (Help and Settings keep replay).
+- **Landing:** one headline and two actions: *Get started* (setup) and *Try a demo* (opens the Reyes household in one click); returning visitors get *Continue my home*. The duplicate header button is gone.
+- **Navigation:** four destinations only. Home's four header tabs were removed; Home's sub-pages show "← Home · ‹page›". Daily Care keeps three local tabs, renamed *Today's care*, *Day plan*, *Family*.
+- **Home:** headline, one recommended next action, and three plain links (Edit my home · Update ‹name›'s profile · Plan daily care). The six-step roadmap and duplicated links were removed.
+- **Contextual controls (root cause fixed):** furniture/door editing bars now render only in the editor, and leaving the editor (or any spatial screen) clears the selection, door and any drag in shared state. This removed the stray "kitchen counter · Remove" bar that followed people into Daily Care.
+- **Daily Care:** *Today's care* is an agenda without the 3D stage; each reminder shows one primary action, with Not done, Snooze and Show in house under *More*. *Show in house* opens Home with the room framed.
+- **Rehearse:** *Start rehearsal* → result → *Explore alternatives* / *Save for review*.
+- **Setup:** step 2 now asks "How do they usually move around?" (the steps already asked plain questions).
+
+# V7 review build — story-first experience, continuous landing (2026-12-25)
+
+Journey map: `docs/JOURNEY_V7.md`. Not pushed or deployed (awaiting review).
+
+- **Default demo is a story** (`/story`, `src/ui/story/`): six stages, each one plain question and one action, told with the real 3D house on a practice copy of the Reyes household (nothing saved changes): meet Ernesto → tap his bedroom in the house → watch the modeled chair stop at the 60 cm door (diagram 60 / 68 / 8 cm) → try a hypothetical 75 cm doorway → his day hour by hour, ask Liza for the unassigned 10:00 help (a request, not a yes) → what to ask the care team → *Set up my home* or *Explore the Reyes home freely*. No toolbar, rail, View menu or editing tools in the story. "Explore freely" is always in the story header. The landing's primary action is **Try the story**; returning visitors keep **Continue my home**.
+- **Opening**: the wordmark is set in Newsreader (italic *Tara*) and built from ~2,000 small architectural pieces (one instanced mesh); the pieces lift off the letters and lay themselves along the Reyes wall lines; walls rise; furniture settles; the camera lands on exactly the pose the scroll camera starts from.
+- **Landing scroll**: one fixed full-viewport canvas that never resizes; a scroll-progress camera director interpolates authored poses every frame (damped, reversible, frame-rate independent); scroll position is read in a passive rAF-batched listener into a ref (React state changes only at chapter boundaries); no scroll hijacking or snapping; a paper fade keeps the text column readable; text enters and leaves with opacity/transform only.
+- **Family**: a plain day schedule (time · activity · who · status) first; the availability grid and table moved behind "See everyone's hours".
+- **Set up my home**: step 1 asks only the name; age, date, condition and household name are behind "Add more details (optional)". Steps 2 and 3 already used illustrated choices.
+- Care team screens already had plain one-line introductions; unchanged.

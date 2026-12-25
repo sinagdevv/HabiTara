@@ -20,7 +20,7 @@ export function AlagaWatcher() {
   const { alagaSound, alagaNotify, ready } = usePrefs();
   const [banner, setBanner] = useState<Occurrence | null>(null);
   useEffect(() => {
-    if (!hydrated || !ready || !hh?.alaga || hh.meta.id === '__tutorial') return;
+    if (!hydrated || !ready || !hh?.alaga || hh.meta.id === 'tutorial') return;
     const today = dateKey(new Date(now));
     const store = read<{ day: string; ids: string[] }>('alaga-alerted', { day: '', ids: [] });
     const ids = new Set(store.day === today ? store.ids : []);

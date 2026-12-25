@@ -35,7 +35,7 @@ export const lakbay: Dict = {
   'lakbay.noroute.body': { en: 'No opening between the start and the destination is modeled as wide enough. Check the doorway and passage measurements.', fil: 'Walang bukana sa pagitan ng simula at hantungan na sapat ang luwang sa modelo. Suriin ang mga sukat ng pinto at daanan.' },
   'lakbay.review.title': { en: 'This calculation requires review.', fil: 'Kailangang suriin ang kalkulasyong ito.' },
   'lakbay.noSafe': { en: 'Results describe a model only. Safety is not assessed here.', fil: 'Modelo ang inilalarawan ng mga resulta. Hindi nito sinasabing ligtas ang isang biyahe.' },
-  'lakbay.begin': { en: 'Begin journey', fil: 'Simulan ang biyahe' },
+  'lakbay.begin': { en: 'Start rehearsal', fil: 'Simulan ang ensayo' },
   'lakbay.replay': { en: 'Replay journey', fil: 'Ulitin ang biyahe' },
   'lakbay.pause': { en: 'Pause', fil: 'I-pause' },
   'lakbay.resume': { en: 'Resume', fil: 'Ituloy' },

@@ -105,3 +105,15 @@ Each item says what it blocks: **H** = the hackathon demonstration, **P** = a su
 - The landing text is hidden for the instant before the page decides whether the opening plays (no flash). It depends on JavaScript, like the rest of the app.
 - Brand PNGs embed Newsreader/Manrope rendered at export time; the SVG wordmarks fall back to Georgia/Arial where those fonts are not installed (e.g. some GitHub viewers).
 - Research: the PSA 2024 internet-access figures were taken from the official release text but the PSA page could not be opened directly (HTTP 403); Philippine stroke incidence and caregiver-burden scale studies were not found in a verifiable form. See `docs/RESEARCH.md`.
+
+
+## V6 limitations
+
+- **Opening letters** are blocky extruded capitals ("HABITARA") built from rectangles, not the Newsreader wordmark: real type geometry would need a font-to-mesh pipeline (not installed). The final wordmark appears in the header in Newsreader.
+- More letter strokes than walls: several strokes land on the same long walls; the floor plan outline still reads correctly. Furniture drops in by registry order, not by room.
+- The opening is silent (no audio assets), desktop-only with WebGL; phones, Gaan, reduced motion and no-WebGL get the still landing page.
+- Once per browsing session: storage-blocked browsers play it on every visit to `/`.
+- Daily Care keeps three local tabs (Today's care / Day plan / Family); the household creation still has six steps (step titles are plain questions; illustrated choices were not added).
+- Rehearse and the home editor were simplified through wording and contextual controls; their layouts are otherwise as in V5.
+- One desktop browser test ("camera moves are interruptible") is intermittent on this machine: it failed in one full run and in isolated re-runs against **both** the V6 build and the live V5.2 site, then passed in the final full run. It is timing-sensitive, not caused by V6, and was not weakened.
+- Pre-existing bug found and fixed: the printable summary's "generated on" date was prerendered at build time and mismatched after midnight (React hydration error on `/review` and `/clinical/summary`).

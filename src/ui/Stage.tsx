@@ -40,7 +40,7 @@ function useStageProps(m: Model, mode: string) {
   const scn = useMemo(() => scenarioOf(h), [h.layout, h.structural, h.assumptions, h.profile.equipment]); // eslint-disable-line react-hooks/exhaustive-deps
   const rest = restPoseFor(m, mode);
   const task = m.now ?? m.next;
-  const highlightRooms: RoomId[] = mode === 'care' ? (ui.careRoom && HOUSE.rooms.some((r) => r.id === ui.careRoom) ? [ui.careRoom as RoomId] : []) : mode === 'day' && task && task.place !== 'clinic' && task.place !== 'away' && HOUSE.rooms.some((r) => r.id === task.place) ? [task.place] : [];
+  const highlightRooms: RoomId[] = mode === 'care' || mode === 'story' ? (ui.careRoom && HOUSE.rooms.some((r) => r.id === ui.careRoom) ? [ui.careRoom as RoomId] : []) : mode === 'day' && task && task.place !== 'clinic' && task.place !== 'away' && HOUSE.rooms.some((r) => r.id === task.place) ? [task.place] : [];
   const markers: Marker[] = useMemo(() => {
     if (mode !== 'day' || !m.now || m.now.place === 'clinic' || m.now.place === 'away') return [];
     const id = h.assignments[m.now.id], cg = h.caregivers.find((c) => c.id === id);
@@ -67,10 +67,10 @@ function useStageProps(m: Model, mode: string) {
     checkMove: (id: string, p: { x: number; y: number; rot: number }) => checkPlacement(id, p, h.layout, scn),
     onMove: (id: string, p: { x: number; y: number; rot: number }) => { if (m.layoutChoice !== 'current') { say('You are previewing another layout. Switch back to the current layout to move furniture.', 'warn'); return; } const r = moveObject(id, p); if (r.ok) say(`${furnitureById(id)?.label} moved. Routes are being recalculated.`); },
     onInvalid: (reason: string) => say(reason, 'warn'),
-    route: m.route && m.route.path.length && m.route.status !== 'review' ? m.route : null, showRoute: ui.showRoute && (mode === 'rehearse' || mode === 'clinical'), showDims: ui.showDims,
+    route: m.route && m.route.path.length && m.route.status !== 'review' ? m.route : null, showRoute: ui.showRoute && (mode === 'rehearse' || mode === 'clinical' || (mode === 'story' && ui.storyStage >= 3 && ui.storyStage <= 4)), showDims: ui.showDims,
     ...(editing ? { edit: true, gaps, selectedDoor: door, onDoor: (id: string | null) => selectDoor(id), onNudge: (id: string, dx: number, dy: number) => { const r = useApp.getState().nudge(id, dx, dy); if (!r.ok) say(r.reason, 'warn'); } } : {}),
-    playToken: ui.playToken, paused: ui.paused, follow: prefs.cinematic && mode === 'rehearse', reduced, onArrive: () => { ui.arrived(); if (m.route && m.route.obstructions[0] && mode === 'rehearse' && useUi.getState().intro !== 'playing') { const o = m.route.obstructions[0]; useView.getState().send({ kind: 'point', x: o.at.x, y: o.at.y, span: 500 }); } if (m.route && useUi.getState().intro !== 'playing') { audio.sfx(m.route.status === 'obstructed' ? 'obstruct' : 'complete'); useApp.getState().markRehearsed(m.route.routeId); } },
-    rest, minute: h.minute, useTime: mode === 'day', labels: prefs.roomLabels && mode !== 'overview', units: prefs.units, lowInterior: mode === 'rehearse' || mode === 'clinical', cutaway: prefs.cutaway, highlightRooms, markers,
+    playToken: ui.playToken, paused: ui.paused, follow: prefs.cinematic && (mode === 'rehearse' || mode === 'story'), reduced, onArrive: () => { ui.arrived(); if (m.route && m.route.obstructions[0] && mode === 'rehearse' && useUi.getState().intro !== 'playing') { const o = m.route.obstructions[0]; useView.getState().send({ kind: 'point', x: o.at.x, y: o.at.y, span: 500 }); } if (m.route && useUi.getState().intro !== 'playing') { audio.sfx(m.route.status === 'obstructed' ? 'obstruct' : 'complete'); useApp.getState().markRehearsed(m.route.routeId); } },
+    rest, minute: h.minute, useTime: mode === 'day', labels: prefs.roomLabels && mode !== 'overview', units: prefs.units, lowInterior: mode === 'rehearse' || mode === 'clinical' || mode === 'story', cutaway: prefs.cutaway, highlightRooms, markers,
   };
   return { common, role, scn, prefs, ui };
 }
@@ -171,7 +171,7 @@ export function Stage() {
           {view === '2d' && <div className="vp" data-testid="view-2d"><Plan2D {...common} interactive units={prefs.units} labels audible /></div>}
         </div>
       )}
-      {!compare && !filming && <Tools sel={sel} role={role} door={common.selectedDoor ?? null} />}
+      {!compare && !filming && mode !== 'story' && <Tools sel={sel} role={role} door={common.selectedDoor ?? null} />}
       {!compare && !filming && (mode === 'care' || mode === 'day') && <PeopleCard />}
       {mode === 'overview' && <Hero />}
       {!compare && mode !== 'day' && <span className="sr" aria-live="polite">{h.selectedRoom ? `${HOUSE.rooms.find((r) => r.id === h.selectedRoom)?.name ?? ''} selected.` : ''}</span>}
@@ -195,8 +195,8 @@ function Tools({ sel, role, door }: { sel: ReturnType<typeof furnitureById> | nu
   const editing = mode === 'home';
   return (
     <>
-      {sel && <ObjectBar sel={sel} role={role} />}
-      {door && !sel && <DoorBar id={door} role={role} />}
+      {editing && sel && <ObjectBar sel={sel} role={role} />}
+      {editing && door && !sel && <DoorBar id={door} role={role} />}
       <div className="tools" role="toolbar" aria-label={t('v4.sp.t.bar')} data-tour="tools">
         {mode !== 'overview' && <><div className="seg" role="group" aria-label={t('v4.sp.t.rep')} style={{ border: 0 }}>
           <button aria-pressed={view === '3d'} aria-label="3D" onClick={() => st.setView('3d')} title={t('v4.sp.t.3d')}><Icon name="cube" size={18} /><span className="tl">3D</span></button>

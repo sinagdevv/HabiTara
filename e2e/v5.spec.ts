@@ -22,10 +22,11 @@ test.describe('V5 navigation', () => {
     for (const n of ['Home', 'Rehearse', 'Daily Care', 'Review']) await expect(nav.getByRole('link', { name: n, exact: true })).toBeVisible();
     await expect(nav.getByRole('link', { name: 'Daily Care', exact: true })).toHaveAttribute('aria-current', 'page');
     const tabs = page.locator('nav.tabs');
-    for (const n of ['Reminders', 'Simulation', 'Family']) await expect(tabs.getByRole('link', { name: n })).toBeVisible();
+    for (const n of ["Today's care", 'Day plan', 'Family']) await expect(tabs.getByRole('link', { name: n })).toBeVisible();
     await page.goto('/plan', { waitUntil: 'networkidle' });
     await expect(nav.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute('aria-current', 'page');
-    for (const n of ['House', 'Profile', 'Edit', 'Arrange']) await expect(page.locator('nav.tabs').getByRole('link', { name: n })).toBeVisible();
+    await expect(page.getByTestId('back-home')).toBeVisible();                                     // V6: Home's sub-pages say where you are and how to go back
+    await expect(page.locator('nav.tabs').getByRole('link')).toHaveCount(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), info.project.name).toBeLessThanOrEqual(0);
   });
 });
@@ -78,6 +79,7 @@ test.describe('Alaga', () => {
     await page.getByTestId('alaga-f-time').fill(hhmm);
     await page.getByTestId('alaga-f-save').click();
     const item = page.getByTestId('alaga-item').filter({ hasText: 'Snooze me' });
+    await item.getByTestId('alaga-more').click();                                                   // V6: secondary actions behind More
     await item.getByTestId('alaga-snooze').click();
     await expect(item.getByTestId('alaga-status')).toHaveText('Snoozed');
     await flushed(page, 'reyes', (h) => Object.values(h.alaga.records).some((x) => (x as unknown as { title: string }).title === 'Snooze me' && x.state === null));
@@ -173,7 +175,10 @@ test.describe('Presentation mode and Gaan', () => {
   test('Gaan: reminders work without WebGL and Show in house selects the room on the plan', async ({ page }) => {
     await openV5(page, '/alaga', { introSeen: true, lite: true });
     await expect(page.locator('canvas')).toHaveCount(0);
-    await page.getByTestId('alaga-show').first().click();
+    const withRoom = page.getByTestId('alaga-item').filter({ has: page.getByTestId('alaga-show') }).first();
+    await withRoom.getByTestId('alaga-more').click();
+    await withRoom.getByTestId('alaga-show').click();                                                // V6: opens Home with the room selected
+    await expect(page).toHaveURL(/\/workspace$/);
     await expect(page.locator('[data-testid=view-lite] [aria-pressed=true]').first()).toBeVisible();
   });
 });
@@ -211,7 +216,7 @@ test('3D: returning Home frames the house the same way as a fresh load', async (
   await page.waitForTimeout(2500);
   const fresh = await page.evaluate(() => (window as unknown as { __cam: { zoom: number; tx: number; tz: number } }).__cam);
   await page.locator('nav.rail a[href="/rehearse"]').click();
-  await page.getByRole('button', { name: /Begin/ }).first().click().catch(() => {});
+  await page.getByRole('button', { name: /Start rehearsal/ }).first().click().catch(() => {});
   await page.waitForTimeout(3000);
   await page.locator('nav.rail a[href="/workspace"]').click();
   await page.waitForTimeout(2500);

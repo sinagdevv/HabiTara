@@ -58,3 +58,4 @@
   .wiz-two, .wiz-tpl { grid-template-columns: minmax(0, 1fr); }
   .wiz-helper { grid-template-columns: 1fr 1fr; }
 }
+.wiz-more { border-top: 1px solid var(--line); padding-top: .6rem; } .wiz-more > summary { cursor: pointer; font-weight: 650; min-height: 40px; display: flex; align-items: center; } .wiz-more-body { display: grid; gap: 1rem; padding-top: .6rem; }

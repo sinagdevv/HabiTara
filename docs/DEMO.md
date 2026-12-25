@@ -1,6 +1,14 @@
 # Running the live demonstration
 
-## V5.2 opening (current)
+## V6 demonstration (current)
+
+1. Open http://127.0.0.1:3200/ in a new tab (or the live site once deployed). The wordmark becomes the Reyes house (about 7 s); Skip or Esc to jump in.
+2. **Try a demo** → Reyes Home: "Ernesto is coming home tomorrow." → **Check the first route**.
+3. Rehearse: Bedroom → Bathroom, **Start rehearsal** → *8 cm too narrow* with the 60 / 68 / 8 cm diagram → **Explore alternatives** (a hypothetical, nothing recorded changes) or **Save for review**.
+4. Daily Care → *Today's care*: **Record as taken** on Medicine A (fictional); *More* for snooze or not done; *Day plan* and *Family* tabs.
+5. Review: what remains for the care team; printable summary.
+
+## V5.2 opening (superseded)
 
 1. Fresh browser or private window → http://127.0.0.1:3200/ (or the live site). The opening plays by itself, silently, on the landing page: entrance → living room → Ernesto → the wheelchair at the bathroom door → pull-out, wordmark, then the landing text (about 12 s). **Skip** (or Esc) reveals the page at once.
 2. Scroll the chapters, then **Enter HabiTara** → household selection → workspace (`/workspace`).

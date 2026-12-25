@@ -1,0 +1,29 @@
+/* V7 story mode: one question, one action, the house beside it. No rail, no toolbars. */
+.app[data-story] .rail, .app[data-story] .hdr { display: none; }
+.app[data-story] .work .panel { width: min(30rem, 40vw); }
+.story { display: grid; gap: 1rem; align-content: start; padding: .4rem 0 1.4rem; }
+.story-top { display: flex; align-items: center; gap: .8rem; font-size: .86rem; color: var(--ink-2); }
+.story-mark { display: inline-flex; align-items: center; gap: .4rem; font-family: var(--serif); font-size: 1.15rem; color: var(--ink); margin-right: auto; }
+.story-mark i { color: var(--euc-ink); }
+.story-of { font-variant-numeric: tabular-nums; }
+.story-q { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 2.4vw, 2.3rem); line-height: 1.12; outline: none; }
+.story-p { font-size: 1.02rem; line-height: 1.55; color: var(--ink-2); margin: 0; }
+.story-fine { font-size: .8rem; color: var(--ink-3); margin: 0; }
+.story-acts { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: .3rem; }
+.story-list { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; color: var(--ink); line-height: 1.45; }
+.story-fig { display: grid; gap: .6rem; }
+.story-measure { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 0; }
+.story-measure dt { font-size: .76rem; color: var(--ink-3); font-weight: 600; }
+.story-measure dd { font-family: var(--serif); font-size: 1.6rem; margin: 0; white-space: nowrap; }
+.story-measure .bad dd { color: var(--terra-ink); }
+.story-day { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+.story-day li { display: grid; grid-template-columns: 4.6rem 1fr auto; gap: .6rem; align-items: baseline; padding: .55rem 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
+.story-day time { font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.story-day b { font-weight: 650; }
+.story-day li[data-open] b { color: var(--terra-ink); }
+@media (max-width: 900px) { .app[data-story] .work .panel { width: auto; } .story-q { font-size: 1.5rem; } }
+.app[data-story] .body { grid-template-columns: minmax(0, 1fr); padding-top: 0 !important; }
+.app[data-story] .work { height: 100svh; }
+/* reading order on every screen size: question, its sentence, the one action, then any diagram or list */
+.story > * { order: 3; }
+.story > .story-top { order: 0; } .story > .story-q { order: 1; } .story > .story-p:first-of-type { order: 2; } .story > .story-acts { order: 2; } .story > .story-fine:last-child { order: 4; }

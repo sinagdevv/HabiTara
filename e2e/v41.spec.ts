@@ -23,7 +23,7 @@ test.describe('V4.1 phone sheet', () => {
     await expect(work).toHaveAttribute('data-sheet', 'half');
     await page.getByRole('button', { name: /Collapse panel/ }).click();
     await expect(work).toHaveAttribute('data-sheet', 'collapsed');
-    const begin = page.locator('.sheet-bar').getByRole('button', { name: /Begin journey/ });
+    const begin = page.locator('.sheet-bar').getByRole('button', { name: /Start rehearsal/ });
     await expect(begin).toBeVisible();                                                     // the primary action survives the collapse
     const box = await begin.boundingBox();
     expect(box && box.y + box.height).toBeLessThanOrEqual(page.viewportSize()!.height);
@@ -103,6 +103,7 @@ test.describe('V4.1 Katuwang', () => {
     expect(rows).toBeGreaterThan(1);
     await expect(section.getByRole('heading', { level: 2 })).toContainText(new RegExp(`${rows} things need attention`));
     await expect(section.getByRole('heading', { level: 3 }).first()).toBeVisible();        // grouped: waiting, not available, double-booked
+    await page.getByText("See everyone's hours").click();                                       // V7: the grid and its legend are the detailed view
     await expect(page.locator('.kw-legend')).toBeVisible();
   });
 });

@@ -148,6 +148,9 @@ export function SetupWizard() {
 
         {step === 1 && <>
           <label className="field">{t('wiz.name')}<input type="text" value={d.name} onChange={(e) => set('name', e.target.value)} aria-describedby="n-h" autoComplete="off" data-testid="wiz-name" /><small id="n-h" className="faint">{t('wiz.nameHint')}</small></label>
+          <details className="wiz-more">
+            <summary>{t('v7.wiz.more')}</summary>
+            <div className="wiz-more-body">
           <div className="wiz-two">
             <label className="field">{t('wiz.age')}<input type="number" min={0} max={120} value={d.age} onChange={(e) => set('age', e.target.value)} /></label>
             <label className="field">{t('wiz.date')}<input type="date" value={d.date} onChange={(e) => set('date', e.target.value)} /></label>
@@ -156,6 +159,8 @@ export function SetupWizard() {
             <select value={d.condition} onChange={(e) => set('condition', e.target.value as Condition)}>{CONDITIONS.map(([v, en, fl]) => <option key={v} value={v}>{fil ? fl : en}</option>)}</select>
             <small className="faint">{t('wiz.conditionHint')}</small></label>
           <label className="field">{t('wiz.hhName')}<input type="text" value={d.hhName} placeholder={d.name ? `${d.name}’s household` : ''} onChange={(e) => set('hhName', e.target.value)} /></label>
+            </div>
+          </details>
         </>}
 
         {step === 2 && <>

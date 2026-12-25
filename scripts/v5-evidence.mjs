@@ -39,7 +39,7 @@ for (const [w, h] of [[1366, 768], [390, 844]]) {
   await page.getByTestId('alaga-add').click(); await page.getByTestId('alaga-f-category').selectOption('medication'); await shot(page, `alaga-form-medication-${w}`);
   await page.getByTestId('alaga-f-category').selectOption('hydration'); await shot(page, `alaga-form-hydration-${w}`);
   await page.getByRole('button', { name: 'Cancel' }).click();
-  await page.getByTestId('alaga-show').first().click(); await shot(page, `alaga-show-in-house-${w}`);
+  await page.getByTestId('alaga-more').first().click(); await page.getByTestId('alaga-show').first().click(); await shot(page, `alaga-show-in-house-${w}`);
   await page.getByTestId('person-patient').click(); await shot(page, `people-patient-${w}`);
   await page.goto(base + '/day', { waitUntil: 'networkidle' }); await page.locator('.pp-chip').nth(1).click(); await shot(page, `people-member-${w}`);
   await page.goto(base + '/settings', { waitUntil: 'networkidle' }); await page.locator('#s-demo').scrollIntoViewIfNeeded(); await shot(page, `demo-mode-${w}`);

@@ -1,7 +1,7 @@
 import type { Dict } from './index';
 // Alaga: daily care reminders. Names, medicine names, doses and instructions typed by people are never translated.
 export const alaga: Dict = {
-  'al.title': { en: 'Daily care reminders', fil: 'Mga paalala sa araw-araw na alaga' },
+  'al.title': { en: "Today's care", fil: 'Alaga ngayong araw' },
   'al.real': { en: 'Real clock · {time}', fil: 'Totoong oras · {time}' },
   'al.realNote': { en: 'These are real reminders on this device\'s clock. The simulated day (Araw) never records or alerts anything here.', fil: 'Ito ay totoong paalala ayon sa orasan ng device na ito. Ang simulasyon ng araw (Araw) ay hindi kailanman nagtatala o nagpapaalala rito.' },
   'al.demoNote': { en: 'Fictional demonstration reminders. Resetting the demonstration restores them.', fil: 'Kathang-isip na paalala para sa demonstrasyon. Maibabalik ang mga ito kapag ni-reset ang demonstrasyon.' },
@@ -92,6 +92,7 @@ export const alaga: Dict = {
   'al.dismiss': { en: 'Hide', fil: 'Itago' },
   'al.today.real': { en: 'Today\'s real reminders', fil: 'Totoong paalala ngayong araw' },
   'al.today.realNote': { en: 'Not part of the simulation. Playing the simulated day never records these.', fil: 'Hindi bahagi ng simulasyon. Hindi ito naitatala ng pag-play ng simulasyon.' },
+  'al.more': { en: 'More', fil: 'Iba pa' },
   'al.cancel': { en: 'Cancel', fil: 'Kanselahin' },
   'al.family': { en: 'Family', fil: 'Pamilya' },
   'al.day.0': { en: 'Sun', fil: 'Lin' }, 'al.day.1': { en: 'Mon', fil: 'Lun' }, 'al.day.2': { en: 'Tue', fil: 'Mar' }, 'al.day.3': { en: 'Wed', fil: 'Miy' },

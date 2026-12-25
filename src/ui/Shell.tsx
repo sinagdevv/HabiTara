@@ -6,6 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useApp } from '@/store/app';
 import { usePrefs, reducedMotion } from '@/store/prefs';
 import { useUi, type StageMode } from '@/store/ui';
+import { useView } from '@/spatial/view';
 import { PERSONAS, type Persona } from '@/domain/permissions';
 import { useT, htmlLang } from '@/i18n';
 import { detectWebGL } from '@/lib/webgl';
@@ -31,8 +32,7 @@ interface NavItem { href: string; key: string; icon: string }
 /** The five primary destinations. Each owns one or two pages; the pages keep their own URLs and show their (Filipino) names as section tabs. */
 interface Group extends NavItem { id: string; paths: string[]; tabs?: { href: string; key: string }[] }
 const GROUPS: Group[] = [
-  { id: 'home', href: '/workspace', key: 'v5.nav.home', icon: 'overview', paths: ['/workspace', '/profile', '/home', '/plan', '/plan/assistance'],
-    tabs: [{ href: '/workspace', key: 'v5.tab.overview' }, { href: '/profile', key: 'v5.tab.profile' }, { href: '/home', key: 'v5.tab.edit' }, { href: '/plan', key: 'v5.tab.arrange' }] },
+  { id: 'home', href: '/workspace', key: 'v5.nav.home', icon: 'overview', paths: ['/workspace', '/profile', '/home', '/plan', '/plan/assistance'] },
   { id: 'rehearse', href: '/rehearse', key: 'v5.nav.rehearse', icon: 'rehearse', paths: ['/rehearse'] },
   { id: 'care', href: '/alaga', key: 'v5.nav.care', icon: 'day', paths: ['/alaga', '/day', '/care'],
     tabs: [{ href: '/alaga', key: 'v5.tab.alaga' }, { href: '/day', key: 'v5.tab.day' }, { href: '/care', key: 'v5.tab.family' }] },
@@ -43,7 +43,8 @@ const CLINICAL: NavItem[] = [
   { href: '/clinical/questions', key: 'team.nav.questions', icon: 'question' }, { href: '/clinical/summary', key: 'team.nav.summary', icon: 'summary' },
 ];
 const CLINICAL_FALLBACK: Record<string, string> = { 'team.nav.cases': 'Shared Cases', 'team.nav.assessment': 'Home Assessment', 'team.nav.plan': 'Care Plan Review', 'team.nav.questions': 'Questions', 'team.nav.summary': 'Summary' };
-const MODES: Record<string, StageMode> = { '/workspace': 'overview', '/alaga': 'care', '/home': 'home', '/rehearse': 'rehearse', '/day': 'day', '/clinical/assessment': 'clinical' };
+const CRUMB: Record<string, string> = { '/profile': 'v6.hm.profileShort', '/home': 'v6.hm.edit', '/plan': 'v6.hm.arrange', '/plan/assistance': 'v6.hm.help' };
+const MODES: Record<string, StageMode> = { '/workspace': 'overview', '/story': 'story', '/home': 'home', '/rehearse': 'rehearse', '/day': 'day', '/clinical/assessment': 'clinical' };
 const TITLE_KEY: Record<string, string> = {
   '/workspace': 'nav.overview', '/profile': 'nav.kalagayan', '/home': 'nav.tahanan', '/rehearse': 'nav.lakbay', '/plan': 'nav.ayos', '/day': 'nav.araw', '/care': 'nav.katuwang', '/alaga': 'nav.alaga', '/review': 'nav.review',
   '/settings': 'nav.settings', '/help': 'nav.help', '/start': 'entry.title', '/start/new': 'wiz.title',
@@ -71,7 +72,19 @@ export function Shell({ children }: { children: ReactNode }) {
   useEffect(() => { if (prefs.ready && ui.intro === 'pending') ui.setIntro('done'); }, [prefs.ready]); // eslint-disable-line react-hooks/exhaustive-deps
   // V5.2: '/' is the landing page (with the opening); the workspace without a chosen household goes to household selection
   useEffect(() => { if (hydrated && prefs.ready && !entered && path === '/workspace') router.replace('/start'); }, [hydrated, prefs.ready, entered, path]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { ui.setMode(mode); }, [mode]); // eslint-disable-line react-hooks/exhaustive-deps
+  const prevMode = useRef<StageMode>('none');
+  useEffect(() => {
+    // V6: selections and editors belong to the screen that made them. Leaving the editor (or any spatial screen) clears them,
+    // so no stale object bar, door bar or half-finished drag follows the family into another task.
+    if (prevMode.current !== mode) {
+      const st = useApp.getState(), h = st.households[st.active];
+      if (h?.selectedObject) st.selectObject(null);
+      useView.getState().setDoor(null); useView.getState().setDrag(null);
+      if (prevMode.current === 'home' && h?.selectedRoom) st.selectRoom(null);
+      useUi.getState().setPerson(null);
+    }
+    prevMode.current = mode; ui.setMode(mode);
+  }, [mode]); // eslint-disable-line react-hooks/exhaustive-deps
   // opening the care team workspace directly (a link, a bookmark) means you are the care team; the tutorial asks you to switch yourself
   useEffect(() => { if (hydrated && clinical && role === 'family' && !ui.tourOpen) useApp.getState().setRole('clinician'); }, [hydrated, clinical]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
@@ -146,10 +159,13 @@ export function Shell({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="app" data-present={ui.presenting && !entry ? '1' : undefined} data-journey={journey ? '1' : undefined} data-sub={group?.tabs ? '1' : undefined}>
+    <div className="app" data-story={mode === 'story' ? '1' : undefined} data-present={ui.presenting && !entry ? '1' : undefined} data-journey={journey ? '1' : undefined} data-sub={group?.tabs ? '1' : undefined}>
       <a className="skip" href="#main">{t('shell.skip')}</a>
       <header className="hdr">
         <Link href="/workspace" className="mark" aria-label={t('shell.homeLabel')}><Mark size={24} className="mark-icon" /><span>Habi<i>Tara</i></span></Link>
+        {group?.id === 'home' && path !== '/workspace' && (
+          <nav className="tabs crumb" aria-label={t(group.key)}><Link href="/workspace" data-testid="back-home">← {t('v5.nav.home')}</Link><span aria-current="page">{t(CRUMB[path] ?? 'v5.nav.home')}</span></nav>
+        )}
         {group?.tabs && (
           <nav className="tabs" aria-label={t(group.key)} data-tour="tabs">
             {group.tabs.map((x) => <Link key={x.href} href={x.href} aria-current={path === x.href ? 'page' : undefined}>{t(x.key)}</Link>)}

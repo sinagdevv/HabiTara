@@ -8,7 +8,7 @@ const p = await ctx.newPage();
 const shot = async (path, name, fn) => { await p.goto(B + path, { waitUntil: 'networkidle' }); await p.waitForTimeout(2500); if (fn) { await fn(); await p.waitForTimeout(1800); } await p.screenshot({ path: `${out}/${name}.png` }); };
 await shot('/', 'landing');
 await shot('/workspace', 'home');
-await shot('/rehearse', 'lakbay', async () => { await p.getByRole('button', { name: /Begin/ }).first().click(); await p.getByTestId('obstruction-headline').waitFor({ timeout: 40000 }); });
+await shot('/rehearse', 'lakbay', async () => { await p.getByRole('button', { name: /Start rehearsal/ }).first().click(); await p.getByTestId('obstruction-headline').waitFor({ timeout: 40000 }); });
 await shot('/plan', 'ayos');
 await shot('/day', 'araw');
 await shot('/alaga', 'alaga');

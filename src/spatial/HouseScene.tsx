@@ -1,5 +1,5 @@
 'use client';
-import { memo, useEffect, useMemo, useRef, useState, type ComponentProps, type MutableRefObject } from 'react';
+import { memo, useEffect, useMemo, useRef, useState, type ComponentProps, type MutableRefObject, type ReactNode } from 'react';
 import * as THREE from 'three';
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import { Line as DreiLine } from '@react-three/drei';
@@ -58,6 +58,8 @@ export interface SceneProps {
   highlightRooms?: RoomId[]; markers?: Marker[];
   /** Tahanan editing: selected doorway, room dimensions, movement handles, and only the gaps that belong to the selection. */
   edit?: boolean; selectedDoor?: string | null; onDoor?: (id: string | null) => void; onPerson?: (id: string) => void; gaps?: Obstruction[]; onNudge?: (id: string, dx: number, dy: number) => void;
+  /** V6 opening: seconds into the build-up (walls rise, furniture settles), or null once the house is complete. */
+  build?: MutableRefObject<number | null>; held?: boolean; extra?: ReactNode;
   intro?: MutableRefObject<IntroState | null>; quality?: 'high' | 'low'; shadows?: boolean; viewShift?: number; drift?: boolean; ghosts?: { id: string; x: number; y: number; rot: number }[];
 }
 
@@ -600,15 +602,19 @@ export function HouseScene(p: SceneProps) {
 
   return (
     <>
-      <CameraRig id={p.id} linked={p.linked} initial={p.initialView ?? 'iso'} paused={isIntro} shift={p.viewShift ?? 0} drift={p.drift} />
+      <CameraRig id={p.id} linked={p.linked} initial={p.initialView ?? 'iso'} paused={isIntro || !!p.held} shift={p.viewShift ?? 0} drift={p.drift} />
       {p.intro && <IntroDirector introRef={p.intro} />}
       <ReadyFlag />
       <Lights minute={minute} quality={quality} shadows={p.shadows} introRef={p.intro} />
       <Systems house={house} walls={wallReg} furn={furnReg} cutaway={p.cutaway ?? 'auto'} selectedRoom={p.selectedRoom} lowInterior={p.lowInterior} introRef={p.intro} onFps={useView.getState().setFps} />
-      <Ground structural={p.structural} />
-      <Floors onRoom={(r) => p.onRoom?.(r)} onHover={setHoverRoom} highlight={p.highlightRooms ?? []} selected={p.selectedRoom} interactive={p.interactive} />
-      <Walls structural={p.structural} reg={wallReg} house={house} interactive={p.interactive && !!p.edit} selectedDoor={p.edit ? p.selectedDoor : null} onDoor={p.onDoor} />
-      <Decor structural={p.structural} house={house} />
+      <Built build={p.build} from={3.3} mode="show">
+        <Ground structural={p.structural} />
+        <Floors onRoom={(r) => p.onRoom?.(r)} onHover={setHoverRoom} highlight={p.highlightRooms ?? []} selected={p.selectedRoom} interactive={p.interactive} />
+      </Built>
+      <Built build={p.build} from={3.4} mode="rise">
+        <Walls structural={p.structural} reg={wallReg} house={house} interactive={p.interactive && !!p.edit} selectedDoor={p.edit ? p.selectedDoor : null} onDoor={p.onDoor} />
+        <Decor structural={p.structural} house={house} />
+      </Built>
       {items.map((d) => (
         <Furniture key={d.id} def={d} place={poseOf(d.id, d.home)} selected={p.selectedObject === d.id} hovered={hover === d.id && p.interactive} interactive={p.interactive} drag={drag?.id === d.id} handlers={handlers} regF={furnReg} onNudge={p.edit ? p.onNudge : undefined} />
       ))}
@@ -616,12 +622,46 @@ export function HouseScene(p: SceneProps) {
       {p.gaps && <ObstructionMarks list={p.gaps} />}
       {p.edit && p.selectedRoom && !p.selectedDoor && <RoomDims id={p.selectedRoom} />}
       {route && p.showRoute && <RouteOverlay route={route} instant={!!p.reduced || isIntro} />}
-      <ChairActor route={route} playToken={p.playToken ?? 0} speed={p.chairSpeed} audible={p.audible} paused={p.paused} followCam={p.follow} reduced={!!p.reduced} onArrive={p.onArrive} rest={p.rest ?? null} chair={p.chair} obstructed={route?.status === 'obstructed'} onPick={p.interactive && p.onPerson ? () => p.onPerson!('patient') : undefined} />
+      {p.build && <FurnitureSettle build={p.build} furn={furnReg} />}
+      {p.extra}
+      <Built build={p.build} from={4.9} mode="show"><ChairActor route={route} playToken={p.playToken ?? 0} speed={p.chairSpeed} audible={p.audible} paused={p.paused} followCam={p.follow} reduced={!!p.reduced} onArrive={p.onArrive} rest={p.rest ?? null} chair={p.chair} obstructed={route?.status === 'obstructed'} onPick={p.interactive && p.onPerson ? () => p.onPerson!('patient') : undefined} /></Built>
       {(p.ghosts ?? []).map((g) => { const d = HOUSE.furniture.find((f) => f.id === g.id)!, r = rad(g.rot), c = Math.cos(r), sn = Math.sin(r); return <Line key={g.id} points={([[-d.w / 2, -d.d / 2], [d.w / 2, -d.d / 2], [d.w / 2, d.d / 2], [-d.w / 2, d.d / 2], [-d.w / 2, -d.d / 2]] as const).map(([x, y]) => [H(g.x + x * c - y * sn), 0.02, H(g.y + x * sn + y * c)] as [number, number, number])} color={P.honey} lineWidth={2.4} dashed dashSize={0.1} gapSize={0.07} />; })}
       <Pegs list={p.markers ?? []} onPick={p.interactive ? p.onPerson : undefined} />
       <LabelProjector id={p.id} items={labels} />
     </>
   );
+}
+
+// ------------------------------------------------------------------------------------------------ V6 opening build-up
+const easeOut = (u: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, u)), 3);
+const easeBack = (u: number) => { const x = Math.min(1, Math.max(0, u)), c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+/** Hides (show) or raises from the floor (rise) its children while the opening builds the house; a plain group otherwise. */
+function Built({ build, from, mode, children }: { build?: MutableRefObject<number | null>; from: number; mode: 'show' | 'rise'; children: ReactNode }) {
+  const g = useRef<THREE.Group>(null);
+  useFrame(() => {
+    const el = g.current; if (!el) return;
+    const b = build?.current;
+    if (b == null) { el.visible = true; el.scale.y = 1; return; }
+    el.visible = b >= from;
+    if (mode === 'rise') el.scale.y = Math.max(0.001, easeOut((b - from) / 1.2));
+  });
+  return <group ref={g}>{children}</group>;
+}
+/** Furniture drops into each room one piece after another, then rests exactly where the layout puts it. */
+function FurnitureSettle({ build, furn }: { build: MutableRefObject<number | null>; furn: MutableRefObject<Map<string, THREE.Group>> }) {
+  const base = useRef(new Map<string, number>());
+  useFrame(() => {
+    const b = build.current, list = [...furn.current.entries()];
+    list.forEach(([id, g], i) => {
+      if (!base.current.has(id)) base.current.set(id, g.position.y);
+      const y0 = base.current.get(id)!;
+      if (b == null) { g.position.y = y0; g.visible = true; return; }
+      const u = (b - 4.0 - i * 0.045) / 0.5;
+      g.visible = u > 0;
+      g.position.y = y0 + (1 - easeBack(u)) * 0.9;
+    });
+  });
+  return null;
 }
 
 /** The footprint while a piece is being dragged: filled and outlined green where it may go, terracotta where it may not, with the original spot dashed. */

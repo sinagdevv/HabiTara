@@ -36,3 +36,9 @@
 /* V5: six steps do not fit one row on narrow phones: two rows of three, no connectors */
 @media (max-width: 440px) { .pr-short { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .pr-name { font-size: .7rem; } .pr-ill { width: 36px; height: 32px; } .pr-ill svg { width: 28px; height: 28px; } .pr li::before { top: 16px; } .hv4-obj .obj-t { display: none; } }
 .hv4-obj { margin: .3rem 0 0; font-size: .8rem; }
+/* V6 Home: secondary tasks as a short list under the one next action */
+.hv6-next { list-style: none; padding: 0; margin: 1.4rem 0 .6rem; display: grid; gap: .1rem; border-top: 1px solid var(--line); }
+.hv6-next li { border-bottom: 1px solid var(--line); }
+.hv6-next a { display: flex; justify-content: space-between; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; }
+.hv6-next a::after { content: '→'; color: var(--euc-ink); }
+.hv6-next a:hover { color: var(--euc-ink); }

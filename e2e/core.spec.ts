@@ -262,7 +262,7 @@ test.describe('the opening', () => {
     await expect(page.getByTestId('ld-hero')).toBeVisible();
   });
 
-  test('runs about twelve seconds in one canvas and reveals the landing page by itself', async ({ page }, info) => {
+  test('runs about seven seconds in one canvas (wordmark becomes the house) and reveals the landing page by itself', async ({ page }, info) => {
     test.skip(info.project.name === 'mobile', 'desktop opening');
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await expect(page.getByTestId('ld-skip')).toBeVisible();
@@ -271,7 +271,7 @@ test.describe('the opening', () => {
     await expect(page.getByTestId('ld-hero')).toBeVisible();
     expect(await page.locator('canvas').count()).toBe(1);
     await page.getByTestId('ld-enter').click();
-    await expect(page).toHaveURL(/\/start$/);
+    await expect(page).toHaveURL(/\/start\/new$/);                                                 // V6: Get started opens setup
   });
 
   test('reduced motion gets the landing page straight away', async ({ browser }) => {
@@ -283,15 +283,13 @@ test.describe('the opening', () => {
     await ctx.close();
   });
 
-  test('can be replayed from the landing page, Help and Settings', async ({ page }, info) => {
+  test('can be replayed from Help and Settings (the landing page has no replay button)', async ({ page }, info) => {
     test.skip(info.project.name === 'mobile', 'desktop opening');
     await open(page, '/help');
     await page.getByTestId('replay-opening').click();
     await expect(page.getByTestId('ld-skip')).toBeVisible({ timeout: 15_000 });
     await page.getByTestId('ld-skip').click();
-    await page.getByTestId('ld-watch').click();
-    await expect(page.getByTestId('ld-skip')).toBeVisible();
-    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('ld-watch')).toHaveCount(0);
     await open(page, '/settings');
     await page.getByRole('button', { name: 'Replay the opening' }).click();
     await expect(page.getByTestId('ld-skip')).toBeVisible({ timeout: 15_000 });

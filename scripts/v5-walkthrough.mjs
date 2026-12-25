@@ -19,7 +19,7 @@ for (const [w, h] of [[1366, 768], [390, 844]]) {
   await step('entry', async () => { await p.keyboard.press('Escape'); await p.waitForURL(/\/start/, { timeout: 20000 }); });
   await step('home', async () => { await p.getByTestId('demo-reyes').click(); await p.getByTestId('open-demo').click(); await p.getByTestId('overview-headline').waitFor(); });
   await step('lakbay-start', async () => { await p.locator('a[href="/rehearse"]').first().click(); await p.waitForURL(/rehearse/); await p.getByRole('combobox').first().selectOption({ label: /Bath|Banyo/ }).catch(() => {}); });
-  await step('lakbay-obstruction', async () => { await p.getByRole('button', { name: /Begin|Simulan/ }).first().click(); await p.getByTestId('obstruction-headline').waitFor({ timeout: 40000 }); });
+  await step('lakbay-obstruction', async () => { await p.getByRole('button', { name: /Start rehearsal|Simulan/ }).first().click(); await p.getByTestId('obstruction-headline').waitFor({ timeout: 40000 }); });
   await step('ayos', async () => { await p.goto(B + '/plan', { waitUntil: 'networkidle' }); });
   await step('araw', async () => { await p.goto(B + '/day', { waitUntil: 'networkidle' }); await p.getByTestId('next-activity').click(); });
   await step('alaga', async () => { await p.goto(B + '/alaga', { waitUntil: 'networkidle' }); await p.getByTestId('alaga-list').waitFor(); });

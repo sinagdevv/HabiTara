@@ -1,5 +1,6 @@
 'use client';
 import { useMemo } from 'react';
+import { useApp } from '@/store/app';
 import { useT, useLang } from '@/i18n';
 import { useName } from '@/i18n/useName';
 import { trMsg } from '@/i18n/names';
@@ -42,6 +43,8 @@ export function HomegoingReview() {
   const t = useT(), m = useModel(), { h } = m, house = useHouse(); const lang = useLang(), N = useName(), M = (s: string) => trMsg(N(s), lang);
   const g: Homegoing = useMemo(() => assembleHomegoing({ h, house, routes: m.routes, baseline: m.baseline }), [h, house, m.routes, m.baseline]);
   const route = m.route;
+  const hydrated = useApp((x) => x.hydrated);   // the summary is dated "generated today": never prerender it (a build from yesterday would disagree)
+  if (!hydrated) return null;
   return (
     <article className="hg printable" data-testid="summary" aria-labelledby="hg-title">
       <header className="hg-head">
